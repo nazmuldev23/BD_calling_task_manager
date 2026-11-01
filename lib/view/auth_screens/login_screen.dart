@@ -48,7 +48,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.max,
                   children: [
-                    DescriptionText(text: 'Don’t have an account?'),
+                    DescriptionText(text: 'Don’t have an account?', fontSize: 14,letterSpacing: 0.1, textAlign: TextAlign.center,),
                     SizedBox(width: 4),
                     SignUpButton(
                       text: 'Sign Up',

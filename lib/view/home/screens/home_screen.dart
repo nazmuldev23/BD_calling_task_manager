@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:task_manager/view/home/widget/task_card.dart';
+import 'package:task_manager/view/home/widget/custom_task_card.dart';
 
 import '../../../constant/text.dart';
+import '../../../data/task_card_data.dart';
 import '../widget/profile_avatar.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -44,7 +45,20 @@ class _HomeScreenState extends State<HomeScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               MediumText(text: 'My Tasks', fontWeight: FontWeight.w500, fontSize: 18,letterSpacing: -0.2,),
-              CustomTaskCard(title: 'Design Landing Page Header', description: 'Create a clean, responsive header section with logo, navigation links, and a clear call-to-action button.',),
+              ListView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: taskData.length,
+                itemBuilder: (context, index) {
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: CustomTaskCard(
+                      title: taskData[index]['title']!,
+                      description: taskData[index]['description']!,
+                    ),
+                  );
+                },
+              ),
 
             ],
           ),

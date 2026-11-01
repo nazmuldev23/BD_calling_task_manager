@@ -57,21 +57,27 @@ class MediumText extends StatelessWidget {
 
 class DescriptionText extends StatelessWidget {
   final String text;
+  final double fontSize;
+  final double letterSpacing;
+  final TextAlign textAlign;
+
   const DescriptionText({
     super.key,
     required this.text,
+    required this.fontSize,
+    required this.letterSpacing,
+    required this.textAlign,
   });
 
   @override
   Widget build(BuildContext context) {
     return Text(
       text,
-      textAlign: TextAlign.center,
+      textAlign: textAlign,
       style: GoogleFonts.poppins(
-        fontSize: 12,
+        fontSize: fontSize,
         color: const Color(0xFF6B7280),
-        letterSpacing: -0.48,
-        height: 1.36,
+        letterSpacing: letterSpacing,//-0.48
       ),
     );
   }
