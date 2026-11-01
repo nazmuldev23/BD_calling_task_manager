@@ -4,13 +4,13 @@ import 'package:google_fonts/google_fonts.dart';
 
 class SmallText extends StatelessWidget {
   final String text;
-  final double fontsize;
+  final double fontSize;
   final Color color;
 
   const SmallText({
     super.key,
     required this.text,
-    required this.fontsize,
+    required this.fontSize,
     required this.color,
   });
 
@@ -20,7 +20,7 @@ class SmallText extends StatelessWidget {
       text,
       textAlign: TextAlign.center,
       style: GoogleFonts.poppins(
-        fontSize: fontsize,
+        fontSize: fontSize,
         color: color,
       ),
     );
@@ -29,7 +29,17 @@ class SmallText extends StatelessWidget {
 
 class MediumText extends StatelessWidget {
   final String text;
-  const MediumText({super.key, required this.text});
+  final FontWeight fontWeight;
+  final double fontSize;
+  final double letterSpacing;
+
+  const MediumText({
+    super.key,
+    required this.text,
+    required this.fontWeight,
+    required this.fontSize,
+    required this.letterSpacing,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -37,8 +47,8 @@ class MediumText extends StatelessWidget {
       text,
       textAlign: TextAlign.start,
       style: GoogleFonts.poppins(
-        fontSize: 14,
-        fontWeight: FontWeight.w600,
+        fontSize: fontSize,
+        fontWeight: fontWeight,
         color: const Color(0xFF000000),
       ),
     );
