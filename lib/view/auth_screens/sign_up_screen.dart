@@ -2,17 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:task_manager/view/auth_screens/login_screen.dart';
 import 'package:task_manager/view/auth_screens/string/auth_strings.dart';
 import 'package:task_manager/view/auth_screens/verify_screen.dart';
-import 'package:task_manager/view/auth_screens/widgets/auth_button.dart';
 import 'package:task_manager/view/auth_screens/widgets/auth_description.dart';
 import 'package:task_manager/view/auth_screens/widgets/auth_heading.dart';
 import 'package:task_manager/view/auth_screens/widgets/divider.dart';
 import 'package:task_manager/view/auth_screens/widgets/password_text_field.dart';
 import 'package:task_manager/view/auth_screens/widgets/chack_box.dart';
 import 'package:task_manager/view/auth_screens/widgets/sign_up_button.dart';
-import 'package:task_manager/view/auth_screens/widgets/text_field.dart';
 import 'package:task_manager/view/auth_screens/widgets/label_text.dart';
 
 import '../../constant/text.dart';
+import '../../utls/custom_button.dart';
+import '../../utls/custom_textfield_widget.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
@@ -39,13 +39,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 AuthHeading(text: AuthText.sinUpHeading),
                 AuthDescription(text: AuthText.sinUpDescription),
                 LabelText(text: 'First Name'),
-                AuthTextField(hint: AuthText.fastNameHint),
+                CustomTextField(hint: AuthText.fastNameHint),
                 LabelText(text: 'Last Name'),
-                AuthTextField(hint: AuthText.lastNameHint),
+                CustomTextField(hint: AuthText.lastNameHint),
                 LabelText(text: 'Email Address'),
-                AuthTextField(hint: AuthText.emailHinText),
+                CustomTextField(hint: AuthText.emailHinText),
                 LabelText(text: 'Address'),
-                AuthTextField(hint: AuthText.addressHint),
+                CustomTextField(hint: AuthText.addressHint),
                 LabelText(text: 'PassWord'),
                 PasswordTextField(),
                 LabelText(text: 'Confirm password'),
@@ -66,7 +66,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 Center(
                     child: SizedBox(
                       width: double.infinity,
-                        child: AuthButton(
+                        child: CustomButton(
                           text: 'Continue', onTap: () {
                             Navigator.pushNamed(context, VerifyScreen.name);
                         },)

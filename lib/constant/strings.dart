@@ -1,4 +1,4 @@
-class OnboardingText{
+class AppStrings{
   static const String onboardingHeadingText1 = "Manage Everything in One Place";
   static const String onboardingHeadingText2 = "Focus on What Matters Most";
   static const String onboardingHeadingText3 = "Visualize Progress, Stay on Track";
@@ -6,4 +6,5 @@ class OnboardingText{
   static const String onboardingDescriptionText2 = "Set priorities, add deadlines, and sort tasks by importance so you can tackle what truly moves you forward.";
   static const String onboardingDescriptionText3 = "Monitor completed tasks, ongoing projects, and upcoming deadlines — all in a clear, visual format.";
   static const String loginHeading = "Welcome Back!";
+  static const String addTask = "Add Task ";
 }

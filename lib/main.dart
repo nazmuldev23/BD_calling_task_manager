@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:task_manager/view/add_task/add_task_screen.dart';
 import 'package:task_manager/view/auth_screens/login_screen.dart';
 import 'package:task_manager/view/auth_screens/new_password_screen.dart';
 import 'package:task_manager/view/auth_screens/otp_screen.dart';
@@ -56,6 +57,7 @@ class MyApp extends StatelessWidget {
         NewPasswordScreen.name: (context) => const NewPasswordScreen(),
         MainScreen.name: (context) => const MainScreen(),
         HomeScreen.name: (context) => const HomeScreen(),
+        AddTaskScreen.name: (context) => const AddTaskScreen(),
       },
     );
   }

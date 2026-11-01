@@ -1,0 +1,50 @@
+import 'package:flutter/material.dart';
+import 'package:task_manager/constant/text.dart';
+import 'package:task_manager/utls/custom_textfield_widget.dart';
+
+import '../../constant/strings.dart';
+import '../../utls/custom_button.dart';
+
+class AddTaskScreen extends StatefulWidget {
+  const AddTaskScreen({super.key});
+  static const String name = '/add-task-screen';
+
+  @override
+  State<AddTaskScreen> createState() => _AddTaskScreenState();
+}
+
+class _AddTaskScreenState extends State<AddTaskScreen> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        centerTitle: true,
+        title: MediumText(text: AppStrings.addTask, fontWeight: FontWeight.w500, fontSize: 16,letterSpacing: -0.02),
+        leading: IconButton(
+            onPressed: (){},
+            icon: Icon(Icons.arrow_back_ios)
+
+        ),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          spacing: 23,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            MediumText(text: 'Task Title', fontWeight: FontWeight.w500, fontSize: 14, letterSpacing: 0),
+            CustomTextField(hint: 'e.g. Design Landing Page Header'),
+            MediumText(text: 'Description', fontWeight: FontWeight.w500, fontSize: 14, letterSpacing: 0),
+            SizedBox(
+              height: 80,
+              child: CustomTextField(
+                hint: 'e.g. Include logo, navigation, and CTA button with brand color',
+              ),
+            ),
+            CustomButton(text: 'Save Task', onTap: (){})
+          ],
+        ),
+      ),
+    );
+  }
+}

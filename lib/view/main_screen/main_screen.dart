@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../add_task/add_task_screen.dart';
 import '../bottom_nav_bar/custom_bottom_nav_bar.dart';
 import '../home/screens/home_screen.dart';
 
@@ -16,6 +17,7 @@ class _MainScreenState extends State<MainScreen> {
 
   final List<Widget> screens = [
     HomeScreen(),
+    AddTaskScreen(),
 
   ];
 

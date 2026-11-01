@@ -43,10 +43,10 @@ class Onboarding2 extends StatelessWidget {
               ),
               SizedBox(height: 50),
               //onboarding heading
-              Heading(text: OnboardingText.onboardingHeadingText2),
+              Heading(text: AppStrings.onboardingHeadingText2),
               SizedBox(height: 10),
               //onboarding description
-              Description(title: OnboardingText.onboardingDescriptionText2),
+              Description(title: AppStrings.onboardingDescriptionText2),
               SizedBox(height: 50),
               //indicator
               Row(

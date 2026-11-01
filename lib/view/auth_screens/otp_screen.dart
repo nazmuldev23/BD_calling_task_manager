@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:task_manager/view/auth_screens/string/auth_strings.dart';
-import 'package:task_manager/view/auth_screens/widgets/auth_button.dart';
 import 'package:task_manager/view/auth_screens/widgets/auth_description.dart';
 import 'package:task_manager/view/auth_screens/widgets/auth_heading.dart';
 import 'package:task_manager/view/auth_screens/widgets/otp_text_field.dart';
-import 'package:task_manager/view/auth_screens/widgets/text_field.dart';
-import 'package:task_manager/view/auth_screens/widgets/label_text.dart';
 
+import '../../utls/custom_button.dart';
 import 'new_password_screen.dart';
 
 class OtpScreen extends StatefulWidget {
@@ -37,7 +35,7 @@ class _OtpScreenState extends State<OtpScreen> {
                   Center(
                     child: SizedBox(
                       width: double.infinity,
-                        child: AuthButton(
+                        child: CustomButton(
                           text: 'Confirm', onTap: () {Navigator.pushNamed(context, NewPasswordScreen.name);},)
                     )
                 )
