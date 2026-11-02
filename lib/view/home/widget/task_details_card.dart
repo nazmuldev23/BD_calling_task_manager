@@ -2,6 +2,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../../constant/colors.dart';
+
 class TaskDetailsCard extends StatelessWidget {
   final String title;
   final String taskTitle;
@@ -84,7 +86,7 @@ class TaskDetailsCard extends StatelessWidget {
 
           // Divider
           const Divider(
-            color: Color(0xFFD7E9B8),
+            color: AppColors.primaryColor,
             thickness: 0.8,
             height: 1,
           ),
@@ -133,7 +135,7 @@ class TaskDetailsCard extends StatelessWidget {
 
           // Divider
           const Divider(
-            color: Color(0xFFD7E9B8),
+            color: AppColors.primaryColor,
             thickness: 0.8,
             height: 1,
           ),
@@ -151,7 +153,7 @@ class TaskDetailsCard extends StatelessWidget {
                 icon: const Icon(
                   Icons.delete_outline,
                   size: 17,
-                  color: Colors.redAccent,
+                  color: Color(0xFFEF4444),
                 ),
                 label: Text(
                   'Delete Task',
@@ -163,7 +165,7 @@ class TaskDetailsCard extends StatelessWidget {
                 ),
                 style: OutlinedButton.styleFrom(
                   side: const BorderSide(
-                    color: Colors.redAccent,
+                    color: Color(0xFFEF4444)
                   ),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(5),
