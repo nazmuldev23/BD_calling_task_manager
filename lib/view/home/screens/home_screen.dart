@@ -1,22 +1,19 @@
-
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 import 'package:task_manager/view/home/widget/custom_task_card.dart';
 import 'package:task_manager/view/home/screens/task_details_screen.dart';
 
 import '../../../constant/text.dart';
 import '../../../data/task_card_data.dart';
 import '../widget/profile_avatar.dart';
+import 'edit_task_screen.dart';
 
 class HomeScreen extends StatefulWidget {
-  final Function({
-  required String taskTitle,
-  required String description,
-}) onTaskTap;
+  final Function({required String taskTitle, required String description})
+  onTaskTap;
 
-  const HomeScreen({
-    super.key,
-    required this.onTaskTap,
-  });
+  const HomeScreen({super.key, required this.onTaskTap});
 
   static const String name = '/home-screen';
 
@@ -85,7 +82,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           MaterialPageRoute(
                             builder: (context) => TaskDetailsScreen(
                               onBack: () {
-                                Navigator.pop(context);
+                                Get.back();
                               },
 
                               taskTitle: taskData[index]['title']!,
@@ -96,7 +93,13 @@ class _HomeScreenState extends State<HomeScreen> {
                               },
 
                               onEdit: () {
-                                debugPrint('Edit Task');
+                                Get.to(
+                                  () => EditTaskScreen(
+                                    onBack: () {
+                                      Get.back();
+                                    },
+                                  ),
+                                );
                               },
                             ),
                           ),
