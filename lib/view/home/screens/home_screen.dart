@@ -1,19 +1,21 @@
+
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:task_manager/view/home/screens/task_details_screen.dart';
 import 'package:task_manager/view/home/widget/custom_task_card.dart';
+import 'package:task_manager/view/home/screens/task_details_screen.dart';
 
 import '../../../constant/text.dart';
 import '../../../data/task_card_data.dart';
 import '../widget/profile_avatar.dart';
 
 class HomeScreen extends StatefulWidget {
+  final Function({
+  required String taskTitle,
+  required String description,
+}) onTaskTap;
 
-  final VoidCallback onTaskTap;
   const HomeScreen({
     super.key,
-    required this.onTaskTap
+    required this.onTaskTap,
   });
 
   static const String name = '/home-screen';
@@ -35,7 +37,12 @@ class _HomeScreenState extends State<HomeScreen> {
               spacing: 2.5,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                MediumText(text: 'Hello Mojahid', fontWeight: FontWeight.w600,fontSize: 14,letterSpacing: 0,),
+                MediumText(
+                  text: 'Hello Mojahid',
+                  fontWeight: FontWeight.w600,
+                  fontSize: 14,
+                  letterSpacing: 0,
+                ),
                 SmallText(
                   text: 'Welcome to Task Manager',
                   fontSize: 12,
@@ -46,13 +53,20 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
         ),
       ),
+
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              MediumText(text: 'My Tasks', fontWeight: FontWeight.w500, fontSize: 18,letterSpacing: -0.2,),
+              MediumText(
+                text: 'My Tasks',
+                fontWeight: FontWeight.w500,
+                fontSize: 18,
+                letterSpacing: -0.2,
+              ),
+
               ListView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
@@ -63,12 +77,35 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: CustomTaskCard(
                       title: taskData[index]['title']!,
                       description: taskData[index]['description']!,
-                      onTap: widget.onTaskTap,
+
+                      // Navigate to Task Details
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => TaskDetailsScreen(
+                              onBack: () {
+                                Navigator.pop(context);
+                              },
+
+                              taskTitle: taskData[index]['title']!,
+                              description: taskData[index]['description']!,
+
+                              onDelete: () {
+                                debugPrint('Delete Task');
+                              },
+
+                              onEdit: () {
+                                debugPrint('Edit Task');
+                              },
+                            ),
+                          ),
+                        );
+                      },
                     ),
                   );
                 },
               ),
-
             ],
           ),
         ),

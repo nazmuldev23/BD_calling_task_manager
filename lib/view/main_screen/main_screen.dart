@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:task_manager/view/profile_screen/profile_screen.dart';
 
@@ -20,14 +21,27 @@ class _MainScreenState extends State<MainScreen> {
 
   Widget? detailsScreen;
 
-  void openTaskDetails() {
+  // Open Task Details
+  void openTaskDetails({
+    required String taskTitle,
+    required String description,
+  }) {
     setState(() {
       detailsScreen = TaskDetailsScreen(
         onBack: closeTaskDetails,
+        taskTitle: taskTitle,
+        description: description,
+        onDelete: () {
+          debugPrint('Delete Task');
+        },
+        onEdit: () {
+          debugPrint('Edit Task');
+        },
       );
     });
   }
 
+  // Close Task Details
   void closeTaskDetails() {
     setState(() {
       detailsScreen = null;

@@ -8,4 +8,5 @@ class AppStrings{
   static const String loginHeading = "Welcome Back!";
   static const String addTask = "Add Task";
   static const String taskDetails = "Tasks Details";
+  static const String taskTitle = "Tasks Title";
 }

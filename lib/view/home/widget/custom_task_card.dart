@@ -1,6 +1,5 @@
 
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:task_manager/constant/images.dart';
 
 import '../../../constant/text.dart';
@@ -35,7 +34,6 @@ class CustomTaskCard extends StatelessWidget {
               offset: const Offset(0, 2),
             ),
           ],
-          //card background image
           image: DecorationImage(
             image: AssetImage(AppImages.taskCardBG),
             fit: BoxFit.cover,
@@ -55,13 +53,24 @@ class CustomTaskCard extends StatelessWidget {
               ),
 
               const SizedBox(height: 8),
-              //title
-              MediumText(text: title,fontWeight: FontWeight.w500,fontSize: 14,letterSpacing: 0),
+
+              // Title
+              MediumText(
+                text: title,
+                fontWeight: FontWeight.w500,
+                fontSize: 14,
+                letterSpacing: 0,
+              ),
 
               const SizedBox(height: 4),
 
               // Description
-              DescriptionText(text: description, fontSize: 12, letterSpacing: 0, textAlign: TextAlign.start,)
+              DescriptionText(
+                text: description,
+                fontSize: 12,
+                letterSpacing: 0,
+                textAlign: TextAlign.start,
+              ),
             ],
           ),
         ),
