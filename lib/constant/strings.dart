@@ -6,5 +6,6 @@ class AppStrings{
   static const String onboardingDescriptionText2 = "Set priorities, add deadlines, and sort tasks by importance so you can tackle what truly moves you forward.";
   static const String onboardingDescriptionText3 = "Monitor completed tasks, ongoing projects, and upcoming deadlines — all in a clear, visual format.";
   static const String loginHeading = "Welcome Back!";
-  static const String addTask = "Add Task ";
+  static const String addTask = "Add Task";
+  static const String taskDetails = "Tasks Details";
 }

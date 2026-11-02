@@ -7,6 +7,7 @@ import 'package:task_manager/view/auth_screens/otp_screen.dart';
 import 'package:task_manager/view/auth_screens/sign_up_screen.dart';
 import 'package:task_manager/view/auth_screens/verify_screen.dart';
 import 'package:task_manager/view/home/screens/home_screen.dart';
+import 'package:task_manager/view/home/screens/task_details_screen.dart';
 import 'package:task_manager/view/main_screen/main_screen.dart';
 import 'package:task_manager/view/onboarding_screen/onboarding_1.dart';
 import 'package:task_manager/view/onboarding_screen/onboarding_2.dart';
@@ -41,69 +42,24 @@ class MyApp extends StatelessWidget {
             foregroundColor: Colors.white,
             backgroundColor: AppColors.primaryColor,
             shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(4),
-          ),
+              borderRadius: BorderRadius.circular(4),
+            ),
           ),
         ),
       ),
       initialRoute: MainScreen.name,
       getPages: [
-    GetPage(
-      name: SplashScreen.name,
-      page: () => const SplashScreen(),
-    ),
-    GetPage(
-      name: Onboarding1.name,
-      page: () => const Onboarding1(),
-    ),
-    GetPage(
-      name: Onboarding2.name,
-      page: () => const Onboarding2(),
-    ),
-    GetPage(
-      name: Onboarding3.name,
-      page: () => const Onboarding3(),
-    ),
-    GetPage(
-      name: LoginScreen.name,
-      page: () => const LoginScreen(),
-    ),
-    GetPage(
-      name: SignUpScreen.name,
-      page: () => const SignUpScreen(),
-    ),
-    GetPage(
-      name: VerifyScreen.name,
-      page: () => const VerifyScreen(),
-    ),
-    GetPage(
-      name: OtpScreen.name,
-      page: () => const OtpScreen(),
-    ),
-    GetPage(
-      name: NewPasswordScreen.name,
-      page: () => const NewPasswordScreen(),
-    ),
-    GetPage(
-      name: MainScreen.name,
-      page: () => const MainScreen(),
-    ),
-    GetPage(
-      name: HomeScreen.name,
-      page: () => const HomeScreen(),
-    ),
-    GetPage(
-      name: AddTaskScreen.name,
-      page: () => const AddTaskScreen(),
-    ),
-    GetPage(
-      name: ProfileScreen.name,
-      page: () => const ProfileScreen(),
-    ),
-  ],
+        GetPage(name: SplashScreen.name, page: () => const SplashScreen()),
+        GetPage(name: Onboarding1.name, page: () => const Onboarding1()),
+        GetPage(name: Onboarding2.name, page: () => const Onboarding2()),
+        GetPage(name: Onboarding3.name, page: () => const Onboarding3()),
+        GetPage(name: LoginScreen.name, page: () => const LoginScreen()),
+        GetPage(name: SignUpScreen.name, page: () => const SignUpScreen()),
+        GetPage(name: VerifyScreen.name, page: () => const VerifyScreen()),
+        GetPage(name: OtpScreen.name, page: () => const OtpScreen()),
+        GetPage(name: NewPasswordScreen.name,page: () => const NewPasswordScreen()),
+        GetPage(name: MainScreen.name, page: () => const MainScreen()),
+      ],
     );
   }
 }
-
-
-

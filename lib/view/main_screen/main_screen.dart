@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:task_manager/view/profile_screen/profile_screen.dart';
+
 import '../add_task/add_task_screen.dart';
 import '../bottom_nav_bar/custom_bottom_nav_bar.dart';
 import '../home/screens/home_screen.dart';
+import '../home/screens/task_details_screen.dart';
 
 class MainScreen extends StatefulWidget {
   static const String name = '/main-screen';
@@ -16,26 +18,53 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
   int currentIndex = 0;
 
-  final List<Widget> screens = [
-    HomeScreen(),
-    AddTaskScreen(),
-    ProfileScreen()
+  Widget? detailsScreen;
 
+  void openTaskDetails() {
+    setState(() {
+      detailsScreen = TaskDetailsScreen(
+        onBack: closeTaskDetails,
+      );
+    });
+  }
+
+  void closeTaskDetails() {
+    setState(() {
+      detailsScreen = null;
+    });
+  }
+
+  void goToHome() {
+    setState(() {
+      currentIndex = 0;
+      detailsScreen = null;
+    });
+  }
+
+  late final List<Widget> screens = [
+    HomeScreen(onTaskTap: openTaskDetails),
+    AddTaskScreen(onBack: goToHome),
+    ProfileScreen(),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: screens[currentIndex],
+      body: detailsScreen ??
+          IndexedStack(
+            index: currentIndex,
+            children: screens,
+          ),
 
       bottomNavigationBar: CustomBottomNavbar(
-          currentIndex: currentIndex,
-          onTap: (index) {
-            setState(() {
-              currentIndex = index;
-            });
-          },
-        ),
+        currentIndex: currentIndex,
+        onTap: (index) {
+          setState(() {
+            currentIndex = index;
+            detailsScreen = null;
+          });
+        },
+      ),
     );
   }
 }

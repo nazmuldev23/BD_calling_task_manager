@@ -8,7 +8,8 @@ import '../../constant/strings.dart';
 import '../../utls/custom_button.dart';
 
 class AddTaskScreen extends StatefulWidget {
-  const AddTaskScreen({super.key});
+  final VoidCallback onBack;
+  const AddTaskScreen({super.key, required this.onBack});
 
   static const String name = '/add-task-screen';
 
@@ -28,8 +29,11 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
           fontSize: 16,
           letterSpacing: -0.02,
         ),
-        leadingWidth: 46,
-        leading: Center(child: CustomBackButton()),
+        leadingWidth: 56,
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 16),
+          child: Center(child: CustomBackButton(onBack: widget.onBack)),
+        ),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16),
@@ -57,7 +61,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                     'e.g. Include logo, navigation, and CTA button with brand color',
               ),
             ),
-            CustomButton(text: 'Save Task', onTap: () {}),
+            CustomButton(text: 'Save Task', onTap: widget.onBack,),
           ],
         ),
       ),

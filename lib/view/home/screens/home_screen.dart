@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:task_manager/view/home/screens/task_details_screen.dart';
 import 'package:task_manager/view/home/widget/custom_task_card.dart';
 
 import '../../../constant/text.dart';
@@ -6,7 +9,12 @@ import '../../../data/task_card_data.dart';
 import '../widget/profile_avatar.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+
+  final VoidCallback onTaskTap;
+  const HomeScreen({
+    super.key,
+    required this.onTaskTap
+  });
 
   static const String name = '/home-screen';
 
@@ -55,6 +63,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: CustomTaskCard(
                       title: taskData[index]['title']!,
                       description: taskData[index]['description']!,
+                      onTap: widget.onTaskTap,
                     ),
                   );
                 },
