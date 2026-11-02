@@ -22,7 +22,7 @@ class CustomBackButton extends StatelessWidget {
         backgroundColor: const Color(0xFFF5FAF0),
         side: BorderSide(
           color: AppColors.primaryColor,
-          width: 1,
+          width: 0.1,
         ),
         shape: const CircleBorder(),
         fixedSize: const Size(30, 30),

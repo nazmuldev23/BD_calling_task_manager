@@ -5,13 +5,16 @@ import 'package:task_manager/view/profile_screen/widgets/profile_avatar.dart';
 
 import '../../constant/text.dart';
 
-class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key});
+class ProfileBar extends StatelessWidget {
+  final VoidCallback onMenuTap;
+  const ProfileBar({super.key, required this.onMenuTap});
 
-  static const String name = '/profile-screen';
+  static const String name = '/profile-bar';
 
   static const Color primaryColor = Color(0xFF84C000);
   static const Color backgroundColor = Color(0xFFF7F8F6);
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +60,7 @@ class ProfileScreen extends StatelessWidget {
                   children: [
                     MenuCard(
                         text: 'My ProFile',
-                        onTap: (){},
+                        onTap: onMenuTap,
                         icon: Icons.account_circle_outlined,
                         showArrow: true
                     ),

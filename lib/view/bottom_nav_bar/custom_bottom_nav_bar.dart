@@ -56,7 +56,7 @@ class CustomBottomNavbar extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Transform.translate(
-              offset: Offset(0, isSelected ? -15 : 0),
+              offset: Offset(0, isSelected ? -30 : 0),
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 250),
                 height: isSelected ? 52 : 30,

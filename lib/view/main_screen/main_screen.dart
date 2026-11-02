@@ -1,5 +1,7 @@
+
 import 'package:flutter/material.dart';
 import 'package:task_manager/view/profile_screen/profile_screen.dart';
+import 'package:task_manager/view/profile_screen/profile_info_screen.dart';
 
 import '../add_task/add_task_screen.dart';
 import '../bottom_nav_bar/custom_bottom_nav_bar.dart';
@@ -47,6 +49,7 @@ class _MainScreenState extends State<MainScreen> {
     });
   }
 
+  // Go to Home
   void goToHome() {
     setState(() {
       currentIndex = 0;
@@ -54,10 +57,35 @@ class _MainScreenState extends State<MainScreen> {
     });
   }
 
+  // Open Profile Screen
+  void openProfileScreen() {
+    setState(() {
+      detailsScreen = ProfileScreen(
+        onBack: closeProfileScreen,
+      );
+    });
+  }
+
+  // Back to ProfileBar
+  void closeProfileScreen() {
+    setState(() {
+      detailsScreen = null;
+    });
+  }
+
+  // Main Screens
   late final List<Widget> screens = [
-    HomeScreen(onTaskTap: openTaskDetails),
-    AddTaskScreen(onBack: goToHome),
-    ProfileScreen(),
+    HomeScreen(
+      onTaskTap: openTaskDetails,
+    ),
+
+    AddTaskScreen(
+      onBack: goToHome,
+    ),
+
+    ProfileBar(
+      onMenuTap: openProfileScreen,
+    ),
   ];
 
   @override
@@ -69,6 +97,7 @@ class _MainScreenState extends State<MainScreen> {
             children: screens,
           ),
 
+      // Bottom Navigation Bar
       bottomNavigationBar: CustomBottomNavbar(
         currentIndex: currentIndex,
         onTap: (index) {

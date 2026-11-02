@@ -10,4 +10,5 @@ class AppStrings{
   static const String taskDetails = "Tasks Details";
   static const String taskTitle = "Tasks Title";
   static const String editTask = 'Edit Task';
+  static const String myProfile = 'My Profile';
 }
