@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:task_manager/constant/images.dart';
 import 'package:task_manager/view/profile_screen/widgets/menu_card.dart';
+import 'package:task_manager/view/profile_screen/widgets/profile_avatar.dart';
 
 import '../../constant/text.dart';
 
@@ -40,20 +41,7 @@ class ProfileScreen extends StatelessWidget {
                   // Profile Image
                   Positioned(
                     top: 84,
-                    child: Container(
-                      height: 94,
-                      width: 94,
-                      padding: const EdgeInsets.all(3),
-                      decoration: const BoxDecoration(
-                        color: Colors.white,
-                        shape: BoxShape.circle,
-                      ),
-                      child: const CircleAvatar(
-                        backgroundImage: AssetImage(
-                          'assets/images/profile.png',
-                        ),
-                      ),
-                    ),
+                    child: ProfileAvatar(),
                   ),
                 ],
               ),
@@ -115,6 +103,8 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 }
+
+
 class HeaderClipper extends CustomClipper<Path> {
   @override
   Path getClip(Size size) {

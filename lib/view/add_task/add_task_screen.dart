@@ -3,7 +3,7 @@ import 'package:task_manager/constant/colors.dart';
 import 'package:task_manager/constant/text.dart';
 import 'package:task_manager/utls/custom_textfield_widget.dart';
 
-import '../../constant/custom_back_button.dart';
+import '../../utls/custom_back_button.dart';
 import '../../constant/strings.dart';
 import '../../utls/custom_button.dart';
 
@@ -28,7 +28,8 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
           fontSize: 16,
           letterSpacing: -0.02,
         ),
-        leading: CustomBackButton(),
+        leadingWidth: 46,
+        leading: Center(child: CustomBackButton()),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16),
@@ -63,5 +64,3 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
     );
   }
 }
-
-

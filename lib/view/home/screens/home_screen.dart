@@ -22,7 +22,7 @@ class _HomeScreenState extends State<HomeScreen> {
         title: Row(
           spacing: 10,
           children: [
-            ProfileAvatar(),
+            HomeProfileAvatar(),
             Column(
               spacing: 2.5,
               crossAxisAlignment: CrossAxisAlignment.start,
