@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+
 import 'package:task_manager/view/profile_screen/profile_screen.dart';
 import 'package:task_manager/view/profile_screen/profile_info_screen.dart';
 
@@ -7,6 +8,7 @@ import '../add_task/add_task_screen.dart';
 import '../bottom_nav_bar/custom_bottom_nav_bar.dart';
 import '../home/screens/home_screen.dart';
 import '../home/screens/task_details_screen.dart';
+import '../profile_screen/account_setting_screen.dart';
 
 class MainScreen extends StatefulWidget {
   static const String name = '/main-screen';
@@ -22,6 +24,9 @@ class _MainScreenState extends State<MainScreen> {
 
   Widget? detailsScreen;
 
+  // Previous Screen Tracking
+  String previousScreen = '';
+
   // Open Task Details
   void openTaskDetails({
     required String taskTitle,
@@ -29,7 +34,7 @@ class _MainScreenState extends State<MainScreen> {
   }) {
     setState(() {
       detailsScreen = TaskDetailsScreen(
-        onBack: closeTaskDetails,
+        onBack: closeDetailsScreen,
         taskTitle: taskTitle,
         description: description,
         onDelete: () {
@@ -42,8 +47,8 @@ class _MainScreenState extends State<MainScreen> {
     });
   }
 
-  // Close Task Details
-  void closeTaskDetails() {
+  // Close Details Screen
+  void closeDetailsScreen() {
     setState(() {
       detailsScreen = null;
     });
@@ -61,15 +66,46 @@ class _MainScreenState extends State<MainScreen> {
   void openProfileScreen() {
     setState(() {
       detailsScreen = ProfileScreen(
-        onBack: closeProfileScreen,
+        onBack: closeDetailsScreen,
+        onAccountSettingTap: openAccountSettingFromProfile,
       );
     });
   }
 
-  // Back to ProfileBar
-  void closeProfileScreen() {
+  // Open Account Setting From ProfileBar
+  void openAccountSettingFromProfileBar() {
     setState(() {
-      detailsScreen = null;
+      previousScreen = 'profileBar';
+
+      detailsScreen = AccountSettingScreen(
+        onBack: closeAccountSettingScreen,
+      );
+    });
+  }
+
+  // Open Account Setting From ProfileScreen
+  void openAccountSettingFromProfile() {
+    setState(() {
+      previousScreen = 'profileScreen';
+
+      detailsScreen = AccountSettingScreen(
+        onBack: closeAccountSettingScreen,
+      );
+    });
+  }
+
+  // Back To Previous Screen
+  // Back To Previous Screen
+  void closeAccountSettingScreen() {
+    setState(() {
+      if (previousScreen == 'profileScreen') {
+        detailsScreen = ProfileScreen(
+          onBack: closeDetailsScreen,
+          onAccountSettingTap: openAccountSettingFromProfile,
+        );
+      } else {
+        detailsScreen = null;
+      }
     });
   }
 
@@ -84,7 +120,9 @@ class _MainScreenState extends State<MainScreen> {
     ),
 
     ProfileBar(
-      onMenuTap: openProfileScreen,
+      onBack: goToHome,
+      onProfileTap: openProfileScreen,
+      onAccountSettingTap: openAccountSettingFromProfileBar,
     ),
   ];
 

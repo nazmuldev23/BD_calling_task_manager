@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:task_manager/view/profile_screen/widgets/info_section.dart';
 import 'package:task_manager/view/profile_screen/widgets/profile_avatar.dart';
@@ -9,8 +10,13 @@ import '../../utls/custom_back_button.dart';
 
 class ProfileScreen extends StatefulWidget {
   final VoidCallback onBack;
+  final VoidCallback onAccountSettingTap;
 
-  const ProfileScreen({super.key, required this.onBack});
+  const ProfileScreen({
+    super.key,
+    required this.onBack,
+    required this.onAccountSettingTap,
+  });
 
   static const String name = '/profile-screen';
 
@@ -33,14 +39,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
         leadingWidth: 56,
         leading: Padding(
           padding: const EdgeInsets.only(left: 16),
-          child: Center(child: CustomBackButton(onBack: widget.onBack)),
+          child: Center(
+            child: CustomBackButton(
+              onBack: widget.onBack,
+            ),
+          ),
         ),
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 16),
             child: Center(
               child: IconButton(
-                onPressed: () {},
+                onPressed: widget.onAccountSettingTap,
                 icon: Icon(
                   Icons.edit,
                   color: AppColors.primaryColor,
@@ -83,11 +93,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ],
               ),
             ),
-            InfoSection(text: 'Mojahid', icon: Icons.account_circle_outlined),
+
+            InfoSection(
+              text: 'Mojahid',
+              icon: Icons.account_circle_outlined,
+            ),
+
             InfoSection(
               text: 'Samaltman@gmail.com',
               icon: Icons.alternate_email,
             ),
+
             InfoSection(
               text: '1234 Elm Street, Springfield, IL',
               icon: Icons.add_location_alt_outlined,

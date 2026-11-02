@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:task_manager/constant/images.dart';
 import 'package:task_manager/view/profile_screen/widgets/menu_card.dart';
@@ -6,15 +7,21 @@ import 'package:task_manager/view/profile_screen/widgets/profile_avatar.dart';
 import '../../constant/text.dart';
 
 class ProfileBar extends StatelessWidget {
-  final VoidCallback onMenuTap;
-  const ProfileBar({super.key, required this.onMenuTap});
+  final VoidCallback onBack;
+  final VoidCallback onProfileTap;
+  final VoidCallback onAccountSettingTap;
+
+  const ProfileBar({
+    super.key,
+    required this.onBack,
+    required this.onProfileTap,
+    required this.onAccountSettingTap,
+  });
 
   static const String name = '/profile-bar';
 
   static const Color primaryColor = Color(0xFF84C000);
   static const Color backgroundColor = Color(0xFFF7F8F6);
-
-
 
   @override
   Widget build(BuildContext context) {
@@ -58,44 +65,56 @@ class ProfileBar extends StatelessWidget {
                   spacing: 15,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    // My Profile
                     MenuCard(
-                        text: 'My ProFile',
-                        onTap: onMenuTap,
-                        icon: Icons.account_circle_outlined,
-                        showArrow: true
-                    ),
-                    MenuCard(
-                        text: 'Account Setting',
-                        onTap: (){},
-                        icon: Icons.settings_outlined,
-                        showArrow: true
-                    ),
-                    MediumText(text: 'More',fontWeight: FontWeight.w500, fontSize: 16, letterSpacing: 0),
-                    MenuCard(
-                        text: 'Terms & Condition',
-                        onTap: (){},
-                        icon: Icons.article_outlined,
-                        showArrow: true
-                    ),
-                    MenuCard(
-                        text: 'Privacy policy',
-                        onTap: (){},
-                        icon: Icons.checklist,
-                        showArrow: true
-                    ),
-                    MenuCard(
-                        text: 'Help/Support',
-                        onTap: (){},
-                        icon: Icons.help_outline,
-                        showArrow: true
-                    ),
-                    MenuCard(
-                        text: 'Log Out',
-                        onTap: (){},
-                        icon: Icons.settings,
-                        showArrow: false
+                      text: 'My Profile',
+                      onTap: onProfileTap,
+                      icon: Icons.account_circle_outlined,
+                      showArrow: true,
                     ),
 
+                    // Account Setting
+                    MenuCard(
+                      text: 'Account Setting',
+                      onTap: onAccountSettingTap,
+                      icon: Icons.settings_outlined,
+                      showArrow: true,
+                    ),
+
+                    MediumText(
+                      text: 'More',
+                      fontWeight: FontWeight.w500,
+                      fontSize: 16,
+                      letterSpacing: 0,
+                    ),
+
+                    MenuCard(
+                      text: 'Terms & Condition',
+                      onTap: () {},
+                      icon: Icons.article_outlined,
+                      showArrow: true,
+                    ),
+
+                    MenuCard(
+                      text: 'Privacy policy',
+                      onTap: () {},
+                      icon: Icons.checklist,
+                      showArrow: true,
+                    ),
+
+                    MenuCard(
+                      text: 'Help/Support',
+                      onTap: () {},
+                      icon: Icons.help_outline,
+                      showArrow: true,
+                    ),
+
+                    MenuCard(
+                      text: 'Log Out',
+                      onTap: () {},
+                      icon: Icons.logout,
+                      showArrow: false,
+                    ),
                   ],
                 ),
               ),
@@ -106,7 +125,6 @@ class ProfileBar extends StatelessWidget {
     );
   }
 }
-
 
 class HeaderClipper extends CustomClipper<Path> {
   @override
