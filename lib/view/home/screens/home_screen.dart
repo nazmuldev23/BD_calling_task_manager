@@ -1,19 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:task_manager/view/home/widget/custom_task_card.dart';
-import 'package:task_manager/view/home/screens/task_details_screen.dart';
 
 import '../../../constant/text.dart';
 import '../../../data/task_card_data.dart';
 import '../widget/profile_avatar.dart';
-import 'edit_task_screen.dart';
 
 class HomeScreen extends StatefulWidget {
-  final Function({required String taskTitle, required String description})
-  onTaskTap;
+  final Function({
+  required String taskTitle,
+  required String description,
+  }) onTaskTap;
 
-  const HomeScreen({super.key, required this.onTaskTap});
+  const HomeScreen({
+    super.key,
+    required this.onTaskTap,
+  });
 
   static const String name = '/home-screen';
 
@@ -77,34 +78,15 @@ class _HomeScreenState extends State<HomeScreen> {
 
                       // Navigate to Task Details
                       onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => TaskDetailsScreen(
-                              onBack: () {
-                                Get.back();
-                              },
-
-                              taskTitle: taskData[index]['title']!,
-                              description: taskData[index]['description']!,
-
-                              onDelete: () {
-                                debugPrint('Delete Task');
-                              },
-
-                              onEdit: () {
-                                Get.to(
-                                  () => EditTaskScreen(
-                                    onBack: () {
-                                      Get.back();
-                                    },
-                                  ),
-                                );
-                              },
-                            ),
-                          ),
+                        widget.onTaskTap(
+                          taskTitle: taskData[index]['title']!,
+                          description: taskData[index]['description']!,
                         );
                       },
+
+
+
+
                     ),
                   );
                 },

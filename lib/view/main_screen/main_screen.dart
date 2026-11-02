@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:task_manager/view/profile_screen/profile_screen.dart';
 
