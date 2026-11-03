@@ -9,6 +9,7 @@ import '../bottom_nav_bar/custom_bottom_nav_bar.dart';
 import '../home/screens/home_screen.dart';
 import '../home/screens/task_details_screen.dart';
 import '../profile_screen/account_setting_screen.dart';
+import '../profile_screen/change_password_screen.dart';
 
 class MainScreen extends StatefulWidget {
   static const String name = '/main-screen';
@@ -79,6 +80,8 @@ class _MainScreenState extends State<MainScreen> {
 
       detailsScreen = AccountSettingScreen(
         onBack: closeAccountSettingScreen,
+        onAccountSettingTap: () {  },
+        onChangePasswordTap: openChangePasswordScreen,
       );
     });
   }
@@ -90,11 +93,34 @@ class _MainScreenState extends State<MainScreen> {
 
       detailsScreen = AccountSettingScreen(
         onBack: closeAccountSettingScreen,
+        onAccountSettingTap: () {  },
+        onChangePasswordTap: openChangePasswordScreen,
+
       );
     });
   }
+  //Open change password screen
+  void closeChangePasswordScreen() {
+  setState(() {
+    detailsScreen = AccountSettingScreen(
+      onBack: closeAccountSettingScreen,
+      onAccountSettingTap: () {},
+      onChangePasswordTap: openChangePasswordScreen,
+    );
+  });
+}
 
   // Back To Previous Screen
+  void openChangePasswordScreen() {
+  setState(() {
+    detailsScreen = ChangePasswordScreen(
+      onBack: closeChangePasswordScreen,
+    );
+  });
+}
+
+
+
   // Back To Previous Screen
   void closeAccountSettingScreen() {
     setState(() {

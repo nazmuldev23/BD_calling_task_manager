@@ -3,7 +3,7 @@ import 'package:task_manager/view/auth_screens/string/auth_strings.dart';
 import 'package:task_manager/view/auth_screens/widgets/auth_description.dart';
 import 'package:task_manager/view/auth_screens/widgets/auth_heading.dart';
 import 'package:task_manager/view/auth_screens/widgets/label_text.dart';
-import 'package:task_manager/view/auth_screens/widgets/password_text_field.dart';
+import 'package:task_manager/utls/password_text_field.dart';
 import '../../utls/custom_button.dart';
 import '../../utls/custom_textfield_widget.dart';
 import 'login_screen.dart';
@@ -34,7 +34,7 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
                 LabelText(text: 'New Password'),
                 CustomTextField(hint: AuthText.emailHinText,),
                 LabelText(text: 'New Confirm Password'),
-                PasswordTextField(),
+                PasswordTextField(hint: 'Enter your new password',),
                 Center(
                     child: SizedBox(
                       width: double.infinity,

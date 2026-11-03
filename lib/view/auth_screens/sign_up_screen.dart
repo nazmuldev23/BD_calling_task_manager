@@ -5,7 +5,7 @@ import 'package:task_manager/view/auth_screens/verify_screen.dart';
 import 'package:task_manager/view/auth_screens/widgets/auth_description.dart';
 import 'package:task_manager/view/auth_screens/widgets/auth_heading.dart';
 import 'package:task_manager/view/auth_screens/widgets/divider.dart';
-import 'package:task_manager/view/auth_screens/widgets/password_text_field.dart';
+import 'package:task_manager/utls/password_text_field.dart';
 import 'package:task_manager/view/auth_screens/widgets/chack_box.dart';
 import 'package:task_manager/view/auth_screens/widgets/sign_up_button.dart';
 import 'package:task_manager/view/auth_screens/widgets/label_text.dart';
@@ -47,9 +47,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 LabelText(text: 'Address'),
                 CustomTextField(hint: AuthText.addressHint),
                 LabelText(text: 'PassWord'),
-                PasswordTextField(),
+                PasswordTextField(hint: 'Enter your password',),
                 LabelText(text: 'Confirm password'),
-                PasswordTextField(),
+                PasswordTextField(hint: 'Enter your confirm',),
                 ChackBox(
                   text: 'I agree to the Terms & Conditions and Privacy Policy.',
                 ),

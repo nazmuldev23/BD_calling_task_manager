@@ -5,7 +5,7 @@ import 'package:task_manager/view/auth_screens/string/auth_strings.dart';
 import 'package:task_manager/view/auth_screens/widgets/divider.dart';
 import 'package:task_manager/view/auth_screens/widgets/auth_description.dart';
 import 'package:task_manager/view/auth_screens/widgets/auth_heading.dart';
-import 'package:task_manager/view/auth_screens/widgets/password_text_field.dart';
+import 'package:task_manager/utls/password_text_field.dart';
 import 'package:task_manager/view/auth_screens/widgets/chack_box.dart';
 import 'package:task_manager/view/auth_screens/widgets/sign_up_button.dart';
 import 'package:task_manager/view/auth_screens/widgets/label_text.dart';
@@ -41,7 +41,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 LabelText(text: 'Email Address'),
                 CustomTextField(hint: AuthText.emailHinText),
                 LabelText(text: 'Password'),
-                PasswordTextField(),
+                PasswordTextField(hint: '',),
                 ChackBox(text: 'Remember me'),
                 OrDivider(),
                 Row(

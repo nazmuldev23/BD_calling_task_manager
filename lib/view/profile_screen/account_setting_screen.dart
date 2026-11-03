@@ -1,19 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:task_manager/view/profile_screen/widgets/info_section.dart';
 import 'package:task_manager/view/profile_screen/widgets/menu_card.dart';
-import 'package:task_manager/view/profile_screen/widgets/profile_avatar.dart';
-
-import '../../constant/colors.dart';
 import '../../constant/strings.dart';
 import '../../constant/text.dart';
 import '../../utls/custom_back_button.dart';
 
 class AccountSettingScreen extends StatefulWidget {
   final VoidCallback onBack;
+  final VoidCallback onAccountSettingTap;
+  final VoidCallback onChangePasswordTap;
 
 
-  const AccountSettingScreen({super.key, required this.onBack});
+  const AccountSettingScreen({
+    super.key,
+    required this.onBack,
+    required this.onAccountSettingTap,
+    required this.onChangePasswordTap
+  });
 
   static const String name = '/profile-screen';
 
@@ -48,7 +51,7 @@ class _AccountSettingScreenState extends State<AccountSettingScreen> {
               text: 'Change Password',
               icon: Icons.lock_open_outlined,
               showArrow: true,
-              onTap: () {},
+              onTap: widget.onChangePasswordTap,
             ),
             GestureDetector(
               onTap: (){},
