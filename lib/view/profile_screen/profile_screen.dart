@@ -1,6 +1,8 @@
-
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 import 'package:task_manager/constant/images.dart';
+import 'package:task_manager/view/profile_screen/terms_and_condition_screen.dart';
 import 'package:task_manager/view/profile_screen/widgets/menu_card.dart';
 import 'package:task_manager/view/profile_screen/widgets/profile_avatar.dart';
 
@@ -49,10 +51,7 @@ class ProfileBar extends StatelessWidget {
                   ),
 
                   // Profile Image
-                  Positioned(
-                    top: 84,
-                    child: ProfileAvatar(),
-                  ),
+                  Positioned(top: 84, child: ProfileAvatar()),
                 ],
               ),
             ),
@@ -88,20 +87,24 @@ class ProfileBar extends StatelessWidget {
                       letterSpacing: 0,
                     ),
 
+                    //Terms & Condition
                     MenuCard(
                       text: 'Terms & Condition',
-                      onTap: () {},
+                      onTap: () {
+                        Get.to(() =>  TermsAndConditionScreen());
+                      },
                       icon: Icons.article_outlined,
                       showArrow: true,
                     ),
 
+                    //Privacy policy
                     MenuCard(
                       text: 'Privacy policy',
                       onTap: () {},
                       icon: Icons.checklist,
                       showArrow: true,
                     ),
-
+                    //Help/Support
                     MenuCard(
                       text: 'Help/Support',
                       onTap: () {},
@@ -109,6 +112,7 @@ class ProfileBar extends StatelessWidget {
                       showArrow: true,
                     ),
 
+                    //Log Out
                     MenuCard(
                       text: 'Log Out',
                       onTap: () {},

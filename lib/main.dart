@@ -1,18 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:task_manager/view/add_task/add_task_screen.dart';
 import 'package:task_manager/view/auth_screens/login_screen.dart';
 import 'package:task_manager/view/auth_screens/new_password_screen.dart';
 import 'package:task_manager/view/auth_screens/otp_screen.dart';
 import 'package:task_manager/view/auth_screens/sign_up_screen.dart';
 import 'package:task_manager/view/auth_screens/verify_screen.dart';
-import 'package:task_manager/view/home/screens/home_screen.dart';
-import 'package:task_manager/view/home/screens/task_details_screen.dart';
 import 'package:task_manager/view/main_screen/main_screen.dart';
 import 'package:task_manager/view/onboarding_screen/onboarding_1.dart';
 import 'package:task_manager/view/onboarding_screen/onboarding_2.dart';
 import 'package:task_manager/view/onboarding_screen/onboarding_3.dart';
-import 'package:task_manager/view/profile_screen/profile_screen.dart';
 import 'package:task_manager/view/splash_view/splash_screen.dart';
 
 import 'constant/colors.dart';
