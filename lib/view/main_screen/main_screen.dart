@@ -10,6 +10,7 @@ import '../home/screens/home_screen.dart';
 import '../home/screens/task_details_screen.dart';
 import '../profile_screen/account_setting_screen.dart';
 import '../profile_screen/change_password_screen.dart';
+import '../profile_screen/edit_profile_screen.dart';
 
 class MainScreen extends StatefulWidget {
   static const String name = '/main-screen';
@@ -68,7 +69,7 @@ class _MainScreenState extends State<MainScreen> {
     setState(() {
       detailsScreen = ProfileScreen(
         onBack: closeDetailsScreen,
-        onAccountSettingTap: openAccountSettingFromProfile,
+        onEditProfileTap: openEditProfile,
       );
     });
   }
@@ -110,6 +111,18 @@ class _MainScreenState extends State<MainScreen> {
   });
 }
 
+void openEditProfile() {
+  setState(() {
+    detailsScreen = EditProfileScreen(
+      onBack: () {
+        setState(() {
+          detailsScreen = null;
+        });
+      },
+    );
+  });
+}
+
   // Back To Previous Screen
   void openChangePasswordScreen() {
   setState(() {
@@ -127,7 +140,7 @@ class _MainScreenState extends State<MainScreen> {
       if (previousScreen == 'profileScreen') {
         detailsScreen = ProfileScreen(
           onBack: closeDetailsScreen,
-          onAccountSettingTap: openAccountSettingFromProfile,
+          onEditProfileTap: openEditProfile,
         );
       } else {
         detailsScreen = null;

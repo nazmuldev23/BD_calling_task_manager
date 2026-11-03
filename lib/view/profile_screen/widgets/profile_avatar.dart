@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
-
 import '../../../constant/images.dart';
 
 class ProfileAvatar extends StatelessWidget {
-  const ProfileAvatar({
-    super.key,
-  });
+  const ProfileAvatar({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -18,9 +15,8 @@ class ProfileAvatar extends StatelessWidget {
         shape: BoxShape.circle,
       ),
       child: const CircleAvatar(
-        backgroundImage: AssetImage(
-          AppImages.profile
-        ),
+        backgroundColor: Colors.white,
+        backgroundImage: AssetImage(AppImages.profile),
       ),
     );
   }

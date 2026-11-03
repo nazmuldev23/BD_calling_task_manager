@@ -10,12 +10,12 @@ import '../../utls/custom_back_button.dart';
 
 class ProfileScreen extends StatefulWidget {
   final VoidCallback onBack;
-  final VoidCallback onAccountSettingTap;
+  final VoidCallback onEditProfileTap;
 
   const ProfileScreen({
     super.key,
     required this.onBack,
-    required this.onAccountSettingTap,
+    required this.onEditProfileTap,
   });
 
   static const String name = '/profile-screen';
@@ -50,7 +50,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             padding: const EdgeInsets.only(right: 16),
             child: Center(
               child: IconButton(
-                onPressed: widget.onAccountSettingTap,
+                onPressed: widget.onEditProfileTap,
                 icon: Icon(
                   Icons.edit,
                   color: AppColors.primaryColor,
@@ -77,7 +77,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
-          spacing: 10,
+          spacing: 16,
           children: [
             Center(
               child: Column(

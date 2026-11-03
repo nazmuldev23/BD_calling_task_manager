@@ -13,4 +13,5 @@ class AppStrings{
   static const String myProfile = 'My Profile';
   static const String accountSetting = 'Account Setting';
   static const String changePassword = 'Change Password';
+  static const String editProfile = 'Edit Profile';
 }

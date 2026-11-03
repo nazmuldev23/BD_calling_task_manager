@@ -27,7 +27,7 @@ class EditProfileAvatar extends StatelessWidget {
               width: 112,
               decoration: const BoxDecoration(
                 shape: BoxShape.circle,
-                color: Color(0xFFC5B5FF),
+                color: Colors.white,
               ),
               child: ClipOval(
                 child: Image.asset(
