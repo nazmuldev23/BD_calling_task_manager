@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 
 import '../../auth_screens/login_screen.dart';
 
@@ -11,7 +13,7 @@ class SkipButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextButton(
       onPressed: () {
-        Navigator.pushNamed(context, LoginScreen.name);
+        Get.to(()=>LoginScreen());//getX navigation
       },
       child: Text(
         'Skip',

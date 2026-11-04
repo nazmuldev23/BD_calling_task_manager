@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 import 'package:task_manager/constant/colors.dart';
 import 'package:task_manager/constant/images.dart';
 import 'package:task_manager/view/onboarding_screen/onboarding_1.dart';
@@ -20,7 +22,7 @@ class _SplashScreenState extends State<SplashScreen> {
     Future.delayed(const Duration(seconds: 2), () {
       if (!mounted) return;
 
-      Navigator.pushReplacementNamed(context, Onboarding1.name);
+      Get.to(()=>Onboarding1());//use getX navigation
     });
   }
 

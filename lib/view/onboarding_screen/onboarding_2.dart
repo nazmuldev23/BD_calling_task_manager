@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:task_manager/constant/colors.dart';
 import 'package:task_manager/constant/images.dart';
 import 'package:task_manager/view/onboarding_screen/onboarding_3.dart';
@@ -71,7 +72,7 @@ class Onboarding2 extends StatelessWidget {
               SizedBox(height: 250),
               //button
               OnboardingButton(text: "Next", onTap: (){
-                Navigator.pushNamed(context, Onboarding3.name);
+                Get.to(() => Onboarding3());
               })
             ],
           ),

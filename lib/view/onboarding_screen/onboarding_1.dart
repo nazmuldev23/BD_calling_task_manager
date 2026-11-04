@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 import 'package:task_manager/constant/colors.dart';
 import 'package:task_manager/constant/images.dart';
 import 'package:task_manager/view/onboarding_screen/onboarding_2.dart';
@@ -19,10 +21,7 @@ class Onboarding1 extends StatelessWidget {
     return Scaffold(
       //app bar
       appBar: AppBar(
-        leading: IconButton(
-          onPressed: () {},
-          icon: Icon(Icons.arrow_back, color: Colors.black),
-        ),
+        automaticallyImplyLeading: false,
         actions: [SkipButton()],
       ),
       body: Padding(
@@ -67,7 +66,7 @@ class Onboarding1 extends StatelessWidget {
               SizedBox(height: 250),
               //button
               OnboardingButton(text: "Next", onTap: () {
-                Navigator.pushNamed(context, Onboarding2.name);
+                Get.to(() => Onboarding2());//getX navigation
               }),
             ],
           ),
