@@ -68,7 +68,11 @@ class _TermsAndConditionScreenState extends State<TermsAndConditionScreen> {
                 itemBuilder: (context, index) {
                   final item = TermsConditionsList.items[index];
 
-                  return TermsSection(data: item);
+                  return TermsSection<TermsConditionsData>(
+                    data: item,
+                    title: item.title,
+                    description: item.description,
+                  );
                 },
               ),
             ],

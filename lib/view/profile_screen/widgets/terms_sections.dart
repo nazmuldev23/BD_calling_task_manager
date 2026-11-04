@@ -1,41 +1,39 @@
+
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
-import '../../../data/terms_conditions_data.dart';
-
-
-class TermsSection extends StatelessWidget {
-  final TermsConditionsData data;
+class TermsSection<T> extends StatelessWidget {
+  final T data;
+  final String title;
+  final String description;
 
   const TermsSection({
     super.key,
     required this.data,
+    required this.title,
+    required this.description,
   });
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 22),
+      padding: const EdgeInsets.only(bottom: 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            data.title,
-            style: GoogleFonts.poppins(
+            title,
+            style: const TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w600,
-              color: const Color(0xFF2A2A2A),
             ),
           ),
-
-          const SizedBox(height: 2),
-
+          const SizedBox(height: 8),
           Text(
-            data.description,
-            style: GoogleFonts.poppins(
+            description,
+            style: const TextStyle(
               fontSize: 14,
               height: 1.7,
-              color: const Color(0xFF333333),
+              color: Color(0xFF333333),
             ),
           ),
         ],
