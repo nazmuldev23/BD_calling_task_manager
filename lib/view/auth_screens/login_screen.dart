@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:task_manager/constant/text.dart';
 import 'package:task_manager/view/auth_screens/sign_up_screen.dart';
 import 'package:task_manager/view/auth_screens/string/auth_strings.dart';
+import 'package:task_manager/view/auth_screens/verify_screen.dart';
 import 'package:task_manager/view/auth_screens/widgets/divider.dart';
 import 'package:task_manager/view/auth_screens/widgets/auth_description.dart';
 import 'package:task_manager/view/auth_screens/widgets/auth_heading.dart';
@@ -62,6 +64,19 @@ class _LoginScreenState extends State<LoginScreen> {
                       },
                     ),
                   ],
+                ),
+                TextButton(
+                  onPressed: () {
+                    Get.to(() => VerifyScreen());
+                  },
+                  child: Text(
+                    'Forget password',
+                    style: GoogleFonts.poppins(
+                      fontSize: 14,
+                      color: Color(0xFFEF4444),
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
                 ),
                 Center(
                   child: SizedBox(
