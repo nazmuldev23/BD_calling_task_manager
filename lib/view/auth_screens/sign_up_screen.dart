@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 import 'package:task_manager/view/auth_screens/login_screen.dart';
 import 'package:task_manager/view/auth_screens/string/auth_strings.dart';
 import 'package:task_manager/view/auth_screens/verify_screen.dart';
@@ -9,6 +11,7 @@ import 'package:task_manager/utls/password_text_field.dart';
 import 'package:task_manager/view/auth_screens/widgets/chack_box.dart';
 import 'package:task_manager/view/auth_screens/widgets/sign_up_button.dart';
 import 'package:task_manager/view/auth_screens/widgets/label_text.dart';
+import 'package:task_manager/view/main_screen/main_screen.dart';
 
 import '../../constant/text.dart';
 import '../../utls/custom_button.dart';
@@ -68,7 +71,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       width: double.infinity,
                         child: CustomButton(
                           text: 'Continue', onTap: () {
-                            Navigator.pushNamed(context, VerifyScreen.name);
+                            Get.to(()=> MainScreen());
                         },)
                     )
                 )
