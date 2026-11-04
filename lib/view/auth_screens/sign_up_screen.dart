@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:task_manager/view/auth_screens/login_screen.dart';
 import 'package:task_manager/view/auth_screens/string/auth_strings.dart';
-import 'package:task_manager/view/auth_screens/verify_screen.dart';
 import 'package:task_manager/view/auth_screens/widgets/auth_description.dart';
 import 'package:task_manager/view/auth_screens/widgets/auth_heading.dart';
 import 'package:task_manager/view/auth_screens/widgets/divider.dart';
@@ -12,7 +10,6 @@ import 'package:task_manager/view/auth_screens/widgets/chack_box.dart';
 import 'package:task_manager/view/auth_screens/widgets/sign_up_button.dart';
 import 'package:task_manager/view/auth_screens/widgets/label_text.dart';
 import 'package:task_manager/view/main_screen/main_screen.dart';
-
 import '../../constant/text.dart';
 import '../../utls/custom_button.dart';
 import '../../utls/custom_textfield_widget.dart';
@@ -63,7 +60,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   children: [
                     DescriptionText(text: 'Don’t have an account?', fontSize: 14,letterSpacing: 0.1, textAlign: TextAlign.center,),
                     SizedBox(width: 4),
-                    SignUpButton(text: 'Log In',onTap: (){Navigator.pushNamed(context, LoginScreen.name);},),
+                    SignUpButton(text: 'Log In', onTap: () {
+                      Get.to(() => LoginScreen());
+                    },),
                   ],
                 ),
                 Center(
@@ -71,7 +70,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       width: double.infinity,
                         child: CustomButton(
                           text: 'Continue', onTap: () {
-                            Get.to(()=> MainScreen());
+                            Get.to(() => MainScreen());
                         },)
                     )
                 )
