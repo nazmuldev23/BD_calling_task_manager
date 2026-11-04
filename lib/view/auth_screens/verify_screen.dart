@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:task_manager/view/auth_screens/otp_screen.dart';
 import 'package:task_manager/view/auth_screens/string/auth_strings.dart';
 import 'package:task_manager/view/auth_screens/widgets/auth_description.dart';
 import 'package:task_manager/view/auth_screens/widgets/auth_heading.dart';
 import 'package:task_manager/view/auth_screens/widgets/label_text.dart';
-
 import '../../utls/custom_button.dart';
 import '../../utls/custom_textfield_widget.dart';
 
@@ -38,7 +38,11 @@ class _VerifyScreenState extends State<VerifyScreen> {
                     child: SizedBox(
                       width: double.infinity,
                         child: CustomButton(
-                          text: 'Send', onTap: () {Navigator.pushNamed(context, OtpScreen.name);},)
+                          text: 'Send',
+                          onTap: () {
+                            Get.to(()=> OtpScreen());
+                          }
+                        )
                     )
                 )
                 ],

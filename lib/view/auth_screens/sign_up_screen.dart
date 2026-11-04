@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:task_manager/view/auth_screens/login_screen.dart';
 import 'package:task_manager/view/auth_screens/string/auth_strings.dart';
+import 'package:task_manager/view/auth_screens/verify_screen.dart';
 import 'package:task_manager/view/auth_screens/widgets/auth_description.dart';
 import 'package:task_manager/view/auth_screens/widgets/auth_heading.dart';
 import 'package:task_manager/view/auth_screens/widgets/divider.dart';
@@ -70,7 +71,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       width: double.infinity,
                         child: CustomButton(
                           text: 'Continue', onTap: () {
-                            Get.to(() => MainScreen());
+                            Get.to(() => VerifyScreen());
                         },)
                     )
                 )
