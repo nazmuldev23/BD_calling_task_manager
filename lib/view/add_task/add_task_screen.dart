@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:task_manager/constant/colors.dart';
 import 'package:task_manager/constant/text.dart';
 import 'package:task_manager/utls/custom_textfield_widget.dart';
@@ -21,8 +22,10 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      //app bar
       appBar: AppBar(
         centerTitle: true,
+        //appbar title
         title: MediumText(
           text: AppStrings.addTask,
           fontWeight: FontWeight.w500,
@@ -32,7 +35,13 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
         leadingWidth: 56,
         leading: Padding(
           padding: const EdgeInsets.only(left: 16),
-          child: Center(child: CustomBackButton(onBack: widget.onBack)),
+          child: Center(
+              child: CustomBackButton(
+                  onBack: () {
+                    Get.back();//back to home screen
+                  }
+              )
+          ),
         ),
       ),
       body: Padding(
@@ -61,7 +70,11 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                     'e.g. Include logo, navigation, and CTA button with brand color',
               ),
             ),
-            CustomButton(text: 'Save Task', onTap: widget.onBack,),
+            CustomButton(
+                text: 'Save Task',
+                onTap: () {
+                  Get.back();// Move to home
+                }),
           ],
         ),
       ),
