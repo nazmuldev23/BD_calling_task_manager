@@ -2,12 +2,16 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-class LogInAlertDialog extends StatelessWidget {
+class CustomAlertDialog extends StatelessWidget {
+  final String title;
+  final String content;
   final VoidCallback onConfirm;
 
-  const LogInAlertDialog({
+  const CustomAlertDialog({
     super.key,
     required this.onConfirm,
+    required this.title,
+    required this.content,
   });
 
   static const Color primaryColor = Color(0xFF80C000);
@@ -44,7 +48,7 @@ class LogInAlertDialog extends StatelessWidget {
 
             // Title
             Text(
-              'Warning',
+              title,
               style: GoogleFonts.poppins(
                 fontSize: 20,
                 fontWeight: FontWeight.w600,
@@ -56,7 +60,7 @@ class LogInAlertDialog extends StatelessWidget {
 
             // Description
             Text(
-              'Are you sure you want to log out\nof your account?',
+              content,
               textAlign: TextAlign.center,
               style: GoogleFonts.poppins(
                 fontSize: 12,

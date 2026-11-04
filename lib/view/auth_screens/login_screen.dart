@@ -73,7 +73,9 @@ class _LoginScreenState extends State<LoginScreen> {
                       text: 'Log In',
                       onTap: () {
                         Get.dialog(
-                          LogInAlertDialog(
+                          CustomAlertDialog(
+                            title: 'Log Out',
+                            content: 'Are you sure you want to log out of your account?',
                             onConfirm: () {
                               Get.back(); // Dialog close
                               Get.offAll(() => MainScreen());
