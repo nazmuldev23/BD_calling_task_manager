@@ -84,7 +84,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     child: CustomButton(
                       text: 'Log In',
                       onTap: () {
-                        Get.to(() => MainScreen());
+                        Get.offAll(() => MainScreen());
                       },
                     ),
                   ),
