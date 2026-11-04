@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 import '../../../constant/strings.dart';
 import '../../../constant/text.dart';
@@ -32,7 +33,7 @@ class _EditTaskScreenState extends State<EditTaskScreen> {
         leadingWidth: 56,
         leading: Padding(
           padding: const EdgeInsets.only(left: 16),
-          child: Center(child: CustomBackButton(onBack: widget.onBack)),
+          child: Center(child: CustomBackButton(onBack: (){Get.back();})),
         ),
       ),
       body: Padding(
