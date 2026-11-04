@@ -43,7 +43,7 @@ class MyApp extends StatelessWidget {
           ),
         ),
       ),
-      initialRoute: MainScreen.name,
+      initialRoute: SplashScreen.name,
       getPages: [
         GetPage(name: SplashScreen.name, page: () => const SplashScreen()),
         GetPage(name: Onboarding1.name, page: () => const Onboarding1()),

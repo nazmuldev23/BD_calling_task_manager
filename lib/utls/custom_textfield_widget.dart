@@ -34,7 +34,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
         decoration: InputDecoration(
           hintText: widget.hint,
           hintStyle: GoogleFonts.poppins(
-              fontSize: 16,
+              fontSize: 14,
               color: Color(0xFF6B7280)
           ),
           contentPadding: const EdgeInsets.symmetric(

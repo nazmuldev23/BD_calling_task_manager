@@ -4,7 +4,10 @@ import 'package:google_fonts/google_fonts.dart';
 class PasswordTextField extends StatefulWidget {
 
   final String hint;
-  const PasswordTextField({super.key,required this.hint});
+  const PasswordTextField({
+    super.key,
+    required this.hint
+  });
 
   @override
   State<PasswordTextField> createState() =>
@@ -36,8 +39,8 @@ class _PasswordTextFieldState extends State<PasswordTextField> {
         decoration: InputDecoration(
           hintText: widget.hint,
           hintStyle:  GoogleFonts.poppins(
-            fontSize: 16,
-            color: Colors.grey,
+            fontSize: 14,
+            color: Color(0xFF6B7280),
           ),
           contentPadding: const EdgeInsets.symmetric(
             horizontal: 12,

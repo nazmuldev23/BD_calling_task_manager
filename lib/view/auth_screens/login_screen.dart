@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 import 'package:task_manager/constant/text.dart';
+import 'package:task_manager/utls/custom_alert_dialog.dart';
 import 'package:task_manager/view/auth_screens/sign_up_screen.dart';
 import 'package:task_manager/view/auth_screens/string/auth_strings.dart';
 import 'package:task_manager/view/auth_screens/widgets/divider.dart';
@@ -41,14 +44,19 @@ class _LoginScreenState extends State<LoginScreen> {
                 LabelText(text: 'Email Address'),
                 CustomTextField(hint: AuthText.emailHinText),
                 LabelText(text: 'Password'),
-                PasswordTextField(hint: '',),
+                PasswordTextField(hint: 'Enter your password'),
                 ChackBox(text: 'Remember me'),
                 OrDivider(),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.max,
                   children: [
-                    DescriptionText(text: 'Don’t have an account?', fontSize: 14,letterSpacing: 0.1, textAlign: TextAlign.center,),
+                    DescriptionText(
+                      text: 'Don’t have an account?',
+                      fontSize: 14,
+                      letterSpacing: 0.1,
+                      textAlign: TextAlign.center,
+                    ),
                     SizedBox(width: 4),
                     SignUpButton(
                       text: 'Sign Up',
@@ -64,10 +72,13 @@ class _LoginScreenState extends State<LoginScreen> {
                     child: CustomButton(
                       text: 'Log In',
                       onTap: () {
-                        Navigator.pushNamedAndRemoveUntil(
-                          context,
-                          MainScreen.name,
-                          (route) => false,
+                        Get.dialog(
+                          LogInAlertDialog(
+                            onConfirm: () {
+                              Get.back(); // Dialog close
+                              Get.offAll(() => MainScreen());
+                            },
+                          ),
                         );
                       },
                     ),
