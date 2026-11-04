@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:task_manager/view/home/screens/edit_task_screen.dart';
+import 'package:task_manager/view/home/screens/task_details_screen.dart';
 import 'package:task_manager/view/home/widget/custom_task_card.dart';
 
 import '../../../constant/text.dart';
@@ -6,15 +10,10 @@ import '../../../data/task_card_data.dart';
 import '../widget/profile_avatar.dart';
 
 class HomeScreen extends StatefulWidget {
-  final Function({
-  required String taskTitle,
-  required String description,
-  }) onTaskTap;
+  final Function({required String taskTitle, required String description})
+  onTaskTap;
 
-  const HomeScreen({
-    super.key,
-    required this.onTaskTap,
-  });
+  const HomeScreen({super.key, required this.onTaskTap});
 
   static const String name = '/home-screen';
 
@@ -26,10 +25,12 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      //app bar
       appBar: AppBar(
         title: Row(
           spacing: 10,
           children: [
+            //pri avatar
             HomeProfileAvatar(),
             Column(
               spacing: 2.5,
@@ -51,7 +52,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
         ),
       ),
-
+      //task list
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(16),
@@ -73,20 +74,29 @@ class _HomeScreenState extends State<HomeScreen> {
                   return Padding(
                     padding: const EdgeInsets.only(bottom: 12),
                     child: CustomTaskCard(
-                      title: taskData[index]['title']!,
-                      description: taskData[index]['description']!,
-
-                      // Navigate to Task Details
+                      //move to task details screen
                       onTap: () {
-                        widget.onTaskTap(
-                          taskTitle: taskData[index]['title']!,
-                          description: taskData[index]['description']!,
+                        Get.to(() => TaskDetailsScreen(
+                            taskTitle: taskData[index]['title']!,
+                            description: taskData[index]['description']!,
+                            onBack: () {
+                              Get.back();//back to home screen
+                            },
+                            onDelete: () {},//show alert dialog
+                            onEdit: () {
+                              Get.to(
+                                () => EditTaskScreen(
+                                  onBack: () {
+                                    Get.back();//back to task details screen
+                                  },
+                                ),
+                              );
+                            },
+                          ),
                         );
                       },
-
-
-
-
+                      title: taskData[index]['title']!,
+                      description: taskData[index]['description']!,
                     ),
                   );
                 },
