@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:task_manager/utls/custom_alert_dialog.dart';
 
+import '../../../constant/icons.dart';
 import '../../../constant/strings.dart';
 import '../../../constant/text.dart';
 import '../../../utls/custom_back_button.dart';
@@ -62,7 +64,11 @@ class _EditTaskScreenState extends State<EditTaskScreen> {
                     'e.g. Include logo, navigation, and CTA button with brand color',
               ),
             ),
-            CustomButton(text: 'Update Task', onTap: widget.onBack,),
+            CustomButton(text: 'Update Task', onTap: (){
+              Get.dialog(
+                CustomAlertDialog(onConfirm: (){}, title: 'Warning', content: 'Are you sure you want to update this task?', icon: AppIcons.warning, showCancelButton: true)
+              );
+            }),
           ],
         ),
       ),
