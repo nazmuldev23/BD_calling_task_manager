@@ -1,35 +1,36 @@
-
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class CustomAlertDialog extends StatelessWidget {
   final String title;
   final String content;
+  final Widget icon;
   final VoidCallback onConfirm;
+  final bool showCancelButton;
 
   const CustomAlertDialog({
     super.key,
     required this.onConfirm,
     required this.title,
     required this.content,
+    required this.icon,
+    required this.showCancelButton,
   });
 
   static const Color primaryColor = Color(0xFF80C000);
-  static const Color warningColor = Color(0xFFFFA500);
 
   @override
   Widget build(BuildContext context) {
     return Dialog(
       backgroundColor: Colors.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(5),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
       child: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // Warning Icon
+            // Custom Icon / Animation
             Container(
               height: 60,
               width: 60,
@@ -37,10 +38,11 @@ class CustomAlertDialog extends StatelessWidget {
                 color: const Color(0xFFFFFBF0),
                 borderRadius: BorderRadius.circular(6),
               ),
-              child: const Icon(
-                Icons.warning_amber_rounded,
-                size: 48,
-                color: Color(0xFFFBBF24),
+              child: Center(
+                child: IconTheme(
+                  data: const IconThemeData(size: 48, color: Color(0xFFFBBF24)),
+                  child: icon,
+                ),
               ),
             ),
 
@@ -74,34 +76,33 @@ class CustomAlertDialog extends StatelessWidget {
             // Buttons
             Row(
               children: [
-                Expanded(
-                  child: SizedBox(
-                    height: 34,
-                    child: OutlinedButton(
-                      onPressed: () {
-                        Navigator.pop(context);
-                      },
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: primaryColor,
-                        side: const BorderSide(
-                          color: primaryColor,
+                if (showCancelButton) ...[
+                  Expanded(
+                    child: SizedBox(
+                      height: 34,
+                      child: OutlinedButton(
+                        onPressed: () {
+                          Get.back();
+                        },
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: primaryColor,
+                          side: const BorderSide(color: primaryColor),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(5),
+                          ),
                         ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(5),
-                        ),
-                      ),
-                      child: Text(
-                        'Cancel',
-                        style: GoogleFonts.poppins(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w500,
+                        child: Text(
+                          'Cancel',
+                          style: GoogleFonts.poppins(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w500,
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
-
-                const SizedBox(width: 10),
+                  const SizedBox(width: 10),
+                ],
 
                 Expanded(
                   child: SizedBox(

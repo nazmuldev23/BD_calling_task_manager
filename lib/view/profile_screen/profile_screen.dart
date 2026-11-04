@@ -34,14 +34,14 @@ class ProfileBar extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            // Header and Profile Image
+            // cover and Profile Image
             SizedBox(
               height: 195,
               child: Stack(
                 clipBehavior: Clip.none,
                 alignment: Alignment.topCenter,
                 children: [
-                  // Green Header
+                  // cover image
                   ClipPath(
                     clipper: HeaderClipper(),
                     child: Image.asset(
@@ -51,8 +51,7 @@ class ProfileBar extends StatelessWidget {
                       fit: BoxFit.cover,
                     ),
                   ),
-
-                  // Profile Image
+                  // Profile avatar
                   Positioned(top: 84, child: ProfileAvatar()),
                 ],
               ),

@@ -67,7 +67,7 @@ class _MainScreenState extends State<MainScreen> {
   // Open Profile Screen
   void openProfileScreen() {
     setState(() {
-      detailsScreen = ProfileScreen(
+      detailsScreen = ProfileInfoScreen(
         onBack: closeDetailsScreen,
         onEditProfileTap: openEditProfile,
       );
@@ -138,7 +138,7 @@ void openEditProfile() {
   void closeAccountSettingScreen() {
     setState(() {
       if (previousScreen == 'profileScreen') {
-        detailsScreen = ProfileScreen(
+        detailsScreen = ProfileInfoScreen(
           onBack: closeDetailsScreen,
           onEditProfileTap: openEditProfile,
         );

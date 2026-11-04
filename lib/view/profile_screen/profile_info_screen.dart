@@ -8,11 +8,11 @@ import '../../constant/strings.dart';
 import '../../constant/text.dart';
 import '../../utls/custom_back_button.dart';
 
-class ProfileScreen extends StatefulWidget {
+class ProfileInfoScreen extends StatefulWidget {
   final VoidCallback onBack;
   final VoidCallback onEditProfileTap;
 
-  const ProfileScreen({
+  const ProfileInfoScreen({
     super.key,
     required this.onBack,
     required this.onEditProfileTap,
@@ -21,10 +21,10 @@ class ProfileScreen extends StatefulWidget {
   static const String name = '/profile-screen';
 
   @override
-  State<ProfileScreen> createState() => _ProfileScreenState();
+  State<ProfileInfoScreen> createState() => _ProfileInfoScreenState();
 }
 
-class _ProfileScreenState extends State<ProfileScreen> {
+class _ProfileInfoScreenState extends State<ProfileInfoScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(

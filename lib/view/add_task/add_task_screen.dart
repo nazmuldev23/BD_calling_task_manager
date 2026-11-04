@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:task_manager/constant/colors.dart';
+import 'package:task_manager/constant/icons.dart';
 import 'package:task_manager/constant/text.dart';
+import 'package:task_manager/utls/custom_alert_dialog.dart';
 import 'package:task_manager/utls/custom_textfield_widget.dart';
 
 import '../../utls/custom_back_button.dart';
@@ -37,9 +39,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
           padding: const EdgeInsets.only(left: 16),
           child: Center(
               child: CustomBackButton(
-                  onBack: () {
-                    Get.back();//back to home screen
-                  }
+                  onBack: widget.onBack
               )
           ),
         ),
@@ -70,11 +70,19 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                     'e.g. Include logo, navigation, and CTA button with brand color',
               ),
             ),
-            CustomButton(
-                text: 'Save Task',
-                onTap: () {
-                  Get.back();// Move to home
-                }),
+            CustomButton(text: 'Save Task', onTap: (){
+              Get.dialog(
+                CustomAlertDialog(
+                  onConfirm: () { 
+                    Get.dialog(
+                      CustomAlertDialog(onConfirm: (){
+                        // Get.back();
+                      }, title: 'Success', content: 'Your task has been added successfully.', icon: Image.asset('assets/icons/successful.gif',fit: BoxFit.contain,), showCancelButton: false)
+                    );
+                  },
+                  title: 'Warning', content: 'Are you sure you want to Add this task?', icon: AppIcons.warning, showCancelButton: true,)
+              );
+            }),
           ],
         ),
       ),
