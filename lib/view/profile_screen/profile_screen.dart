@@ -8,7 +8,10 @@ import 'package:task_manager/view/profile_screen/terms_and_condition_screen.dart
 import 'package:task_manager/view/profile_screen/widgets/menu_card.dart';
 import 'package:task_manager/view/profile_screen/widgets/profile_avatar.dart';
 
+import '../../constant/icons.dart';
 import '../../constant/text.dart';
+import '../../utls/custom_alert_dialog.dart';
+import '../auth_screens/login_screen.dart';
 
 class ProfileBar extends StatelessWidget {
   final VoidCallback onBack;
@@ -120,7 +123,15 @@ class ProfileBar extends StatelessWidget {
                     //Log Out
                     MenuCard(
                       text: 'Log Out',
-                      onTap: () {},
+                      onTap: () {
+                        Get.dialog(
+                          CustomAlertDialog(onConfirm: () {
+                            Get.dialog(CustomAlertDialog(onConfirm: (){
+                              Get.offAll(()=> LoginScreen());
+                            }, title: 'Success', content: 'You have been logged out successfully.', icon: Image.asset(AppIcons.successful), showCancelButton: false,confirmButtonText: 'Ok',));
+                          },title: 'Warning',content: 'Are you sure you want to log out of your account?', icon: Icon(AppIcons.warning), showCancelButton: true,)
+                        );
+                      },
                       icon: Icons.logout,
                       showArrow: false,
                     ),
