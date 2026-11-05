@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:task_manager/constant/colors.dart';
 import 'package:task_manager/constant/images.dart';
 import 'package:task_manager/view/onboarding_screen/onboarding_3.dart';
+import 'package:task_manager/view/onboarding_screen/widget/custom_page_indicator.dart';
 import 'package:task_manager/view/onboarding_screen/widget/description.dart';
 import 'package:task_manager/view/onboarding_screen/widget/heading.dart';
 import 'package:task_manager/view/onboarding_screen/widget/onboarding_button.dart';
@@ -50,25 +51,7 @@ class Onboarding2 extends StatelessWidget {
               Description(title: AppStrings.onboardingDescriptionText2),
               SizedBox(height: 50),
               //indicator
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: List.generate(3, (index) {
-                  final bool isActive = index == 0;
-
-                  return AnimatedContainer(
-                    duration: const Duration(milliseconds: 300),
-                    margin: const EdgeInsets.symmetric(horizontal: 4),
-                    height: 6,
-                    width: isActive ? 28 : 6,
-                    decoration: BoxDecoration(
-                      color: isActive
-                          ? AppColors.primaryColor
-                          : AppColors.indicatorColor,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  );
-                }),
-              ),
+              CustomPageIndicator(currentIndex: 1, itemCount: 3,),
               SizedBox(height: 250),
               //button
               OnboardingButton(text: "Next", onTap: (){

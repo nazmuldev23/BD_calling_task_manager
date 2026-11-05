@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 class CustomAlertDialog extends StatelessWidget {
   final String title;
+  final String confirmButtonText;
   final String content;
   final Widget icon;
   final VoidCallback onConfirm;
@@ -16,6 +17,7 @@ class CustomAlertDialog extends StatelessWidget {
     required this.content,
     required this.icon,
     required this.showCancelButton,
+    this.confirmButtonText = 'Confirm',
   });
 
   static const Color primaryColor = Color(0xFF80C000);
@@ -118,7 +120,7 @@ class CustomAlertDialog extends StatelessWidget {
                         ),
                       ),
                       child: Text(
-                        'Confirm',
+                        confirmButtonText,
                         style: GoogleFonts.poppins(
                           fontSize: 13,
                           fontWeight: FontWeight.w500,

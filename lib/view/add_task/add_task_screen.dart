@@ -77,10 +77,10 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                     Get.dialog(
                       CustomAlertDialog(onConfirm: (){
                         // Get.back();
-                      }, title: 'Success', content: 'Your task has been added successfully.', icon: Image.asset('assets/icons/successful.gif',fit: BoxFit.contain,), showCancelButton: false)
+                      }, title: 'Success', content: 'Your task has been added successfully.',confirmButtonText:'Ok', icon: Image.asset(AppIcons.successful), showCancelButton: false)
                     );
                   },
-                  title: 'Warning', content: 'Are you sure you want to Add this task?', icon: AppIcons.warning, showCancelButton: true,)
+                  title: 'Warning', content: 'Are you sure you want to Add this task?', icon: Icon(AppIcons.warning), showCancelButton: true,)
               );
             }),
           ],

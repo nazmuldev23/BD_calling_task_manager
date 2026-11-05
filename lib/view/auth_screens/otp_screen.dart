@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:task_manager/view/auth_screens/login_screen.dart';
 import 'package:task_manager/view/auth_screens/string/auth_strings.dart';
 import 'package:task_manager/view/auth_screens/widgets/auth_description.dart';
 import 'package:task_manager/view/auth_screens/widgets/auth_heading.dart';
 import 'package:task_manager/view/auth_screens/widgets/otp_text_field.dart';
+import '../../constant/icons.dart';
+import '../../utls/custom_alert_dialog.dart';
 import '../../utls/custom_button.dart';
+import 'login_screen.dart';
 
 
 class OtpScreen extends StatefulWidget {
@@ -39,7 +41,12 @@ class _OtpScreenState extends State<OtpScreen> {
                         child: CustomButton(
                           text: 'Confirm',
                           onTap: () {
-                            Get.to(()=> LoginScreen());
+                            Get.dialog(
+                              CustomAlertDialog(onConfirm: (){
+                                Get.to(()=> LoginScreen());
+                              }, title: 'Success', content: 'Please login your account', icon: Image.asset(AppIcons.successful),confirmButtonText: 'Ok',showCancelButton: false)
+                            );
+                            // Get.to(()=> LoginScreen());
                           }
                         )
                     )

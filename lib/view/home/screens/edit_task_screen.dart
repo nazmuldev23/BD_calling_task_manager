@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:task_manager/utls/custom_alert_dialog.dart';
+import 'package:task_manager/view/main_screen/main_screen.dart';
 
 import '../../../constant/icons.dart';
 import '../../../constant/strings.dart';
@@ -65,9 +66,11 @@ class _EditTaskScreenState extends State<EditTaskScreen> {
               ),
             ),
             CustomButton(text: 'Update Task', onTap: (){
-              Get.dialog(
-                CustomAlertDialog(onConfirm: (){}, title: 'Warning', content: 'Are you sure you want to update this task?', icon: AppIcons.warning, showCancelButton: true)
-              );
+              Get.dialog(CustomAlertDialog(onConfirm: (){
+                Get.dialog(CustomAlertDialog(onConfirm: (){
+                  Get.offAll(MainScreen());
+                }, title: 'Success', content: 'The task has been updated successfully.', icon: Image.asset(AppIcons.successful), showCancelButton: false,confirmButtonText: 'Ok',));
+              }, title: 'Warning', content: 'Are you sure you want to update this task?', icon: Icon(AppIcons.warning), showCancelButton: true));
             }),
           ],
         ),
