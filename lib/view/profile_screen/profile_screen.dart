@@ -17,12 +17,19 @@ class ProfileBar extends StatelessWidget {
   final VoidCallback onBack;
   final VoidCallback onProfileTap;
   final VoidCallback onAccountSettingTap;
+  final VoidCallback onTermsTap;
+  final VoidCallback onPrivacyPolicyTap;
+  final VoidCallback onHelpAndSupportTap;
+
 
   const ProfileBar({
     super.key,
     required this.onBack,
     required this.onProfileTap,
     required this.onAccountSettingTap,
+    required this.onTermsTap,
+    required this.onPrivacyPolicyTap,
+    required this.onHelpAndSupportTap,
   });
 
   static const String name = '/profile-bar';
@@ -94,9 +101,7 @@ class ProfileBar extends StatelessWidget {
                     //Terms & Condition
                     MenuCard(
                       text: 'Terms & Condition',
-                      onTap: () {
-                        Get.to(() =>  TermsAndConditionScreen());
-                      },
+                      onTap: onTermsTap,
                       icon: Icons.article_outlined,
                       showArrow: true,
                     ),
@@ -104,18 +109,14 @@ class ProfileBar extends StatelessWidget {
                     //Privacy policy
                     MenuCard(
                       text: 'Privacy policy',
-                      onTap: () {
-                         Get.to(() => PrivacyPolicyScreen());
-                      },
+                      onTap: onPrivacyPolicyTap,
                       icon: Icons.checklist,
                       showArrow: true,
                     ),
                     //Help/Support
                     MenuCard(
                       text: 'Help/Support',
-                      onTap: () {
-                        Get.to(() => HelpAndSupportScreen());
-                      },
+                      onTap: onHelpAndSupportTap,
                       icon: Icons.help_outline,
                       showArrow: true,
                     ),
@@ -125,11 +126,28 @@ class ProfileBar extends StatelessWidget {
                       text: 'Log Out',
                       onTap: () {
                         Get.dialog(
-                          CustomAlertDialog(onConfirm: () {
-                            Get.dialog(CustomAlertDialog(onConfirm: (){
-                              Get.offAll(()=> LoginScreen());
-                            }, title: 'Success', content: 'You have been logged out successfully.', icon: Image.asset(AppIcons.successful), showCancelButton: false,confirmButtonText: 'Ok',));
-                          },title: 'Warning',content: 'Are you sure you want to log out of your account?', icon: Icon(AppIcons.warning), showCancelButton: true,)
+                          CustomAlertDialog(
+                            onConfirm: () {
+                              Get.dialog(
+                                CustomAlertDialog(
+                                  onConfirm: () {
+                                    Get.offAll(() => LoginScreen());
+                                  },
+                                  title: 'Success',
+                                  content:
+                                      'You have been logged out successfully.',
+                                  icon: Image.asset(AppIcons.successful),
+                                  showCancelButton: false,
+                                  confirmButtonText: 'Ok',
+                                ),
+                              );
+                            },
+                            title: 'Warning',
+                            content:
+                                'Are you sure you want to log out of your account?',
+                            icon: Icon(AppIcons.warning),
+                            showCancelButton: true,
+                          ),
                         );
                       },
                       icon: Icons.logout,

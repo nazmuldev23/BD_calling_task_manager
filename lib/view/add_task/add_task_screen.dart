@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:task_manager/constant/colors.dart';
 import 'package:task_manager/constant/icons.dart';
 import 'package:task_manager/constant/text.dart';
 import 'package:task_manager/utls/custom_alert_dialog.dart';
 import 'package:task_manager/utls/custom_textfield_widget.dart';
-
+import 'package:task_manager/view/main_screen/main_screen.dart';
 import '../../utls/custom_back_button.dart';
 import '../../constant/strings.dart';
 import '../../utls/custom_button.dart';
@@ -76,7 +75,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                   onConfirm: () { 
                     Get.dialog(
                       CustomAlertDialog(onConfirm: (){
-                        // Get.back();
+                        Get.offAll(MainScreen());
                       }, title: 'Success', content: 'Your task has been added successfully.',confirmButtonText:'Ok', icon: Image.asset(AppIcons.successful), showCancelButton: false)
                     );
                   },

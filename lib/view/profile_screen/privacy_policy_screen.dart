@@ -9,7 +9,8 @@ import '../../data/privacy_policy_data.dart';
 import '../../utls/custom_back_button.dart';
 
 class PrivacyPolicyScreen extends StatefulWidget {
-  const PrivacyPolicyScreen({super.key});
+  final VoidCallback onBack;
+  const PrivacyPolicyScreen({super.key, required this.onBack});
 
   @override
   State<PrivacyPolicyScreen> createState() => _PrivacyPolicyScreenState();
@@ -32,9 +33,7 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
           padding: const EdgeInsets.only(left: 16),
           child: Center(
             child: CustomBackButton(
-              onBack: () {
-                Get.back();
-              },
+              onBack: widget.onBack
             ),
           ),
         ),

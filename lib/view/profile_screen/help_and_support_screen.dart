@@ -11,7 +11,11 @@ import '../../constant/text.dart';
 import '../../utls/custom_back_button.dart';
 
 class HelpAndSupportScreen extends StatelessWidget {
-  const HelpAndSupportScreen({super.key});
+  final VoidCallback onBack;
+  const HelpAndSupportScreen({
+    super.key,
+    required this.onBack
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -29,9 +33,7 @@ class HelpAndSupportScreen extends StatelessWidget {
           padding: const EdgeInsets.only(left: 16),
           child: Center(
             child: CustomBackButton(
-              onBack: () {
-                Get.back();
-              },
+              onBack: onBack
             ),
           ),
         ),

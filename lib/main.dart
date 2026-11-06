@@ -43,19 +43,7 @@ class MyApp extends StatelessWidget {
           ),
         ),
       ),
-      initialRoute: SplashScreen.name,
-      getPages: [
-        GetPage(name: SplashScreen.name, page: () => const SplashScreen()),
-        GetPage(name: Onboarding1.name, page: () => const Onboarding1()),
-        GetPage(name: Onboarding2.name, page: () => const Onboarding2()),
-        GetPage(name: Onboarding3.name, page: () => const Onboarding3()),
-        GetPage(name: LoginScreen.name, page: () => const LoginScreen()),
-        GetPage(name: SignUpScreen.name, page: () => const SignUpScreen()),
-        GetPage(name: VerifyScreen.name, page: () => const VerifyScreen()),
-        GetPage(name: OtpScreen.name, page: () => const OtpScreen()),
-        GetPage(name: NewPasswordScreen.name,page: () => const NewPasswordScreen()),
-        GetPage(name: MainScreen.name, page: () => const MainScreen()),
-      ],
+      home: SplashScreen(),
     );
   }
 }

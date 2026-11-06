@@ -74,25 +74,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   return Padding(
                     padding: const EdgeInsets.only(bottom: 12),
                     child: CustomTaskCard(
-                      //move to task details screen
                       onTap: () {
-                        Get.to(() => TaskDetailsScreen(
-                            taskTitle: taskData[index]['title']!,
-                            description: taskData[index]['description']!,
-                            onBack: () {
-                              Get.back();//back to home screen
-                            },
-                            onDelete: () {},//show alert dialog
-                            onEdit: () {
-                              Get.to(
-                                () => EditTaskScreen(
-                                  onBack: () {
-                                    Get.back();//back to task details screen
-                                  },
-                                ),
-                              );
-                            },
-                          ),
+                        widget.onTaskTap(
+                          taskTitle: taskData[index]['title']!,
+                          description: taskData[index]['description']!,
                         );
                       },
                       title: taskData[index]['title']!,

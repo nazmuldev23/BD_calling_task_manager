@@ -11,7 +11,8 @@ import '../../data/terms_conditions_data.dart';
 import '../../utls/custom_back_button.dart';
 
 class TermsAndConditionScreen extends StatefulWidget {
-  const TermsAndConditionScreen({super.key});
+  final VoidCallback onBack;
+  const TermsAndConditionScreen({super.key, required this.onBack});
 
   @override
   State<TermsAndConditionScreen> createState() => _TermsAndConditionScreenState();
@@ -35,9 +36,7 @@ class _TermsAndConditionScreenState extends State<TermsAndConditionScreen> {
             padding: const EdgeInsets.only(left: 16),
             child: Center(
               child: CustomBackButton(
-                onBack: (){
-                  Get.back();
-                }
+                onBack: widget.onBack
               ),
             ),
           ),

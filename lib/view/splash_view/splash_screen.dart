@@ -8,7 +8,6 @@ import 'package:task_manager/view/onboarding_screen/onboarding_1.dart';
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
-  static const String name = '/splash-screen';
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
