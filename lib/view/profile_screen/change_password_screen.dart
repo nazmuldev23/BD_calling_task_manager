@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:task_manager/constant/icons.dart';
 
 import '../../constant/strings.dart';
 import '../../constant/text.dart';
+import '../../utls/custom_alert_dialog.dart';
 import '../../utls/custom_back_button.dart';
 import '../../utls/custom_button.dart';
 import '../../utls/password_text_field.dart';
@@ -48,7 +51,40 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
             PasswordTextField(hint: 'Enter your new password'),
             MediumText(text: 'New Confirm password', fontWeight: FontWeight.w500, fontSize: 14, letterSpacing: 0),
             PasswordTextField(hint: 'Enter your confirm password'),
-            CustomButton(text: 'Update', onTap: () {  },)
+            CustomButton(
+              text: 'Update',
+              onTap: () {
+                Get.dialog(
+                  CustomAlertDialog(
+                    onConfirm: () {
+                      Get.back();
+
+                      Future.delayed(
+                        const Duration(milliseconds: 200),
+                            () {
+                          Get.dialog(
+                            CustomAlertDialog(
+                              onConfirm: () {
+                                Get.back();
+                                widget.onBack();
+                              },
+                              title: 'Success',
+                              content: 'Your password has been updated successfully.',
+                              icon: Image.asset(AppIcons.successful),
+                              showCancelButton: false,
+                            ),
+                          );
+                        },
+                      );
+                    },
+                    title: 'Warning',
+                    content: 'Do you want to update your password?',
+                    icon: Icon(AppIcons.warning),
+                    showCancelButton: true,
+                  ),
+                );
+              },
+            )
           ],
         ),
       ),

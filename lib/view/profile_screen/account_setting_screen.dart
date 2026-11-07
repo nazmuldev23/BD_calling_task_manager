@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:task_manager/constant/icons.dart';
 import 'package:task_manager/view/profile_screen/widgets/menu_card.dart';
 import '../../constant/strings.dart';
 import '../../constant/text.dart';
+import '../../utls/custom_alert_dialog.dart';
 import '../../utls/custom_back_button.dart';
 
 class AccountSettingScreen extends StatefulWidget {
@@ -47,14 +50,24 @@ class _AccountSettingScreenState extends State<AccountSettingScreen> {
         child: Column(
           spacing: 10,
           children: [
+            //change password section
             MenuCard(
               text: 'Change Password',
               icon: Icons.lock_open_outlined,
               showArrow: true,
               onTap: widget.onChangePasswordTap,
             ),
+            //delete account section
             GestureDetector(
-              onTap: (){},
+              onTap: (){
+                Get.dialog(
+                  CustomAlertDialog(onConfirm: () {
+                    Get.dialog(
+                      CustomAlertDialog(onConfirm: (){}, title: 'Success', content: 'Your account has been permanently delete please sign Up', icon: Image.asset(AppIcons.successful), showCancelButton: false,confirmButtonText: 'Ok',),
+                    );
+                  },title: 'Warning', content: 'Do you want delete your account permanently', icon: Icon(AppIcons.warning), showCancelButton: true)
+                );
+              },
               child: Container(
                 height: 49,
                 width: double.infinity,

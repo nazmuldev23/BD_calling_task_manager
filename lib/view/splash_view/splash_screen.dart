@@ -30,6 +30,7 @@ class _SplashScreenState extends State<SplashScreen> {
     return Scaffold(
       backgroundColor: AppColors.backgroundColor,
       body: Center(
+        // splash logo
           child: Image.asset(
               AppImages.logo,
               height: 200,

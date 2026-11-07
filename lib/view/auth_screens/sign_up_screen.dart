@@ -1,16 +1,18 @@
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import 'package:task_manager/view/auth_screens/login_screen.dart';
-import 'package:task_manager/view/auth_screens/string/auth_strings.dart';
 import 'package:task_manager/view/auth_screens/verify_screen.dart';
+import 'package:task_manager/view/auth_screens/string/auth_strings.dart';
 import 'package:task_manager/view/auth_screens/widgets/auth_description.dart';
 import 'package:task_manager/view/auth_screens/widgets/auth_heading.dart';
 import 'package:task_manager/view/auth_screens/widgets/divider.dart';
-import 'package:task_manager/utls/password_text_field.dart';
 import 'package:task_manager/view/auth_screens/widgets/chack_box.dart';
 import 'package:task_manager/view/auth_screens/widgets/sign_up_button.dart';
 import 'package:task_manager/view/auth_screens/widgets/label_text.dart';
-import 'package:task_manager/view/main_screen/main_screen.dart';
+
+import '../../constant/colors.dart';
 import '../../constant/text.dart';
 import '../../utls/custom_button.dart';
 import '../../utls/custom_textfield_widget.dart';
@@ -25,57 +27,244 @@ class SignUpScreen extends StatefulWidget {
 }
 
 class _SignUpScreenState extends State<SignUpScreen> {
+
+  // Form Key
+  final _formKey = GlobalKey<FormState>();
+
+  // Controllers
+  final firstNameController = TextEditingController();
+  final lastNameController = TextEditingController();
+  final emailController = TextEditingController();
+  final addressController = TextEditingController();
+  final passwordController = TextEditingController();
+  final confirmPasswordController = TextEditingController();
+
+  // Terms & Conditions
+  bool isAgreed = false;
+
+  @override
+  void dispose() {
+    firstNameController.dispose();
+    lastNameController.dispose();
+    emailController.dispose();
+    addressController.dispose();
+    passwordController.dispose();
+    confirmPasswordController.dispose();
+    super.dispose();
+  }
+
+  // Submit Form
+  void signUp() {
+    if (!_formKey.currentState!.validate()) {
+      return;
+    }
+
+    if (!isAgreed) {
+      Get.snackbar(
+        'Warning',
+        'Please agree to Terms & Conditions',
+        snackPosition: SnackPosition.BOTTOM,
+      );
+      return;
+    }
+
+    debugPrint('First Name: ${firstNameController.text}');
+    debugPrint('Last Name: ${lastNameController.text}');
+    debugPrint('Email: ${emailController.text}');
+    debugPrint('Address: ${addressController.text}');
+    debugPrint('Password: ${passwordController.text}');
+
+    Get.to(() => VerifyScreen());
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16),
-          child: Center(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 10,
-              children: [
-                SizedBox(height: 50),
-                AuthHeading(text: AuthText.sinUpHeading),
-                AuthDescription(text: AuthText.sinUpDescription),
-                LabelText(text: 'First Name'),
-                CustomTextField(hint: AuthText.fastNameHint),
-                LabelText(text: 'Last Name'),
-                CustomTextField(hint: AuthText.lastNameHint),
-                LabelText(text: 'Email Address'),
-                CustomTextField(hint: AuthText.emailHinText),
-                LabelText(text: 'Address'),
-                CustomTextField(hint: AuthText.addressHint),
-                LabelText(text: 'PassWord'),
-                PasswordTextField(hint: 'Enter your password',),
-                LabelText(text: 'Confirm password'),
-                PasswordTextField(hint: 'Enter your confirm',),
-                ChackBox(
-                  text: 'I agree to the Terms & Conditions and Privacy Policy.',
-                ),
-                OrDivider(),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.max,
-                  children: [
-                    DescriptionText(text: 'Don’t have an account?', fontSize: 14,letterSpacing: 0.1, textAlign: TextAlign.center,),
-                    SizedBox(width: 4),
-                    SignUpButton(text: 'Log In', onTap: () {
-                      Get.to(() => LoginScreen());
-                    },),
-                  ],
-                ),
-                Center(
-                    child: SizedBox(
-                      width: double.infinity,
-                        child: CustomButton(
-                          text: 'Continue', onTap: () {
-                            Get.to(() => VerifyScreen());
-                        },)
-                    )
-                )
-              ],
+
+          child: Form(
+            key: _formKey,
+
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+
+                  const SizedBox(height: 50),
+
+                  AuthHeading(
+                    text: AuthText.sinUpHeading,
+                  ),
+
+                  AuthDescription(
+                    text: AuthText.sinUpDescription,
+                  ),
+
+                  const SizedBox(height: 10),
+
+                  // First Name
+                  LabelText(text: 'First Name'),
+
+                  CustomTextField(
+                    hint: 'e.g. Kristin',
+                    controller: firstNameController,
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return 'First name is required';
+                      }
+                      return null;
+                    },
+                  ),
+
+                  const SizedBox(height: 10),
+
+                  // Last Name
+                  LabelText(text: 'Last Name'),
+
+                  CustomTextField(
+                    hint: 'e.g. Cooper',
+                    controller: lastNameController,
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return 'Last name is required';
+                      }
+                      return null;
+                    },
+                  ),
+
+                  const SizedBox(height: 10),
+
+                  // Email
+                  LabelText(text: 'Email Address'),
+
+                  CustomTextField(
+                    hint: 'Enter your email',
+                    controller: emailController,
+                    keyboardType: TextInputType.emailAddress,
+                    // prefixIcon: const Icon(Icons.email_outlined),
+
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return 'Email is required';
+                      }
+
+                      if (!GetUtils.isEmail(value.trim())) {
+                        return 'Enter a valid email';
+                      }
+
+                      return null;
+                    },
+                  ),
+
+                  const SizedBox(height: 10),
+
+                  // Address
+                  LabelText(text: 'Address'),
+
+                  CustomTextField(
+                    hint: AuthText.addressHint,
+                    controller: addressController,
+                    keyboardType: TextInputType.streetAddress,
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return 'Address is required';
+                      }
+                      return null;
+                    },
+                  ),
+
+                  const SizedBox(height: 10),
+
+                  // Password
+                  LabelText(text: 'Password'),
+
+                  CustomTextField(
+                    hint: 'Enter your password',
+                    controller: passwordController,
+                    isPassword: true,
+
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Password is required';
+                      }
+
+                      if (value.length < 8) {
+                        return 'Password must be at least 8 characters';
+                      }
+
+                      return null;
+                    },
+                  ),
+
+                  const SizedBox(height: 10),
+
+                  // Confirm Password
+                  LabelText(text: 'Confirm Password'),
+
+                  CustomTextField(
+                    hint: 'Enter your confirm password',
+                    controller: confirmPasswordController,
+                    isPassword: true,
+
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Confirm password is required';
+                      }
+
+                      if (value != passwordController.text) {
+                        return 'Password does not match';
+                      }
+
+                      return null;
+                    },
+                  ),
+
+                  const SizedBox(height: 10),
+
+                  // Terms & Conditions
+                  ChackBox(text: 'I agree to the Terms & Conditions and Privacy Policy.'),
+
+                  const SizedBox(height: 10),
+
+                  OrDivider(),
+
+                  const SizedBox(height: 10),
+
+                  // Login Navigation
+                  Row(
+                    children: [
+                      DescriptionText(
+                        text: 'Already have an account?',
+                        fontSize: 14,
+                        letterSpacing: 0.1,
+                        textAlign: TextAlign.center,
+                      ),
+
+                      const SizedBox(width: 4),
+
+                      SignUpButton(
+                        text: 'Log In',
+                        onTap: () {
+                          Get.to(() => const LoginScreen());
+                        },
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 15),
+
+                  // Continue Button
+                  SizedBox(
+                    width: double.infinity,
+                    child: CustomButton(
+                      text: 'Continue',
+                      onTap: signUp,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
