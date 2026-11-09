@@ -21,17 +21,26 @@ class LoginModel {
 }
 
 class LoginData {
-  final String? token;
+  final String? accessToken;
+  final String? refreshToken;
+  final String? tokenType;
+  final int? expiresIn;
   final UserModel? user;
 
   LoginData({
-    this.token,
+    this.accessToken,
+    this.refreshToken,
+    this.tokenType,
+    this.expiresIn,
     this.user,
   });
 
   factory LoginData.fromJson(Map<String, dynamic> json) {
     return LoginData(
-      token: json['token'],
+      accessToken: json['access_token'],
+      refreshToken: json['refresh_token'],
+      tokenType: json['token_type'],
+      expiresIn: json['expires_in'],
       user: json['user'] != null
           ? UserModel.fromJson(json['user'])
           : null,
@@ -40,21 +49,33 @@ class LoginData {
 }
 
 class UserModel {
-  final int? id;
-  final String? name;
-  final String? email;
+  final String? uuid;
+  final String? firstName;
+  final String? lastName;
+  final String? gmail;
+  final String? address;
+  final String? base64Image;
+  final bool? isVerified;
 
   UserModel({
-    this.id,
-    this.name,
-    this.email,
+    this.uuid,
+    this.firstName,
+    this.lastName,
+    this.gmail,
+    this.address,
+    this.base64Image,
+    this.isVerified,
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
     return UserModel(
-      id: json['id'],
-      name: json['name'],
-      email: json['email'],
+      uuid: json['uuid'],
+      firstName: json['first_name'],
+      lastName: json['last_name'],
+      gmail: json['gmail'],
+      address: json['address'],
+      base64Image: json['base64Image'],
+      isVerified: json['is_verified'],
     );
   }
 }

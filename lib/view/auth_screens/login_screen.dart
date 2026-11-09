@@ -28,6 +28,8 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   final AuthController authController = Get.put(AuthController());
 
+  bool isRememberPassword = false;
+
   // Form Key
   final _formKey = GlobalKey<FormState>();
 
@@ -107,7 +109,15 @@ class _LoginScreenState extends State<LoginScreen> {
 
                   const SizedBox(height: 10),
 
-                  const ChackBox(text: 'Remember me'),
+                  ChackBox(
+                    text: 'Remember me',
+                    value: isRememberPassword,
+                    onChanged: (value) {
+                      setState(() {
+                        isRememberPassword = value;
+                      });
+                    },
+                  ),
 
                   const SizedBox(height: 10),
 

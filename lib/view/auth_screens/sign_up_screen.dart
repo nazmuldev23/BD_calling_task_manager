@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:task_manager/view/auth_screens/login_screen.dart';
-import 'package:task_manager/view/auth_screens/verify_screen.dart';
 import 'package:task_manager/view/auth_screens/string/auth_strings.dart';
 import 'package:task_manager/view/auth_screens/widgets/auth_description.dart';
 import 'package:task_manager/view/auth_screens/widgets/auth_heading.dart';
@@ -12,7 +11,7 @@ import 'package:task_manager/view/auth_screens/widgets/chack_box.dart';
 import 'package:task_manager/view/auth_screens/widgets/sign_up_button.dart';
 import 'package:task_manager/view/auth_screens/widgets/label_text.dart';
 
-import '../../constant/colors.dart';
+import '../../contorller/auth_controller.dart';
 import '../../constant/text.dart';
 import '../../utls/custom_button.dart';
 import '../../utls/custom_textfield_widget.dart';
@@ -28,10 +27,13 @@ class SignUpScreen extends StatefulWidget {
 
 class _SignUpScreenState extends State<SignUpScreen> {
 
+  // Auth Controller
+  final AuthController authController = Get.put(AuthController());
+
   // Form Key
   final _formKey = GlobalKey<FormState>();
 
-  // Controllers
+  // Text Editing Controllers
   final firstNameController = TextEditingController();
   final lastNameController = TextEditingController();
   final emailController = TextEditingController();
@@ -50,15 +52,18 @@ class _SignUpScreenState extends State<SignUpScreen> {
     addressController.dispose();
     passwordController.dispose();
     confirmPasswordController.dispose();
+
     super.dispose();
   }
 
-  // Submit Form
+  // Sign Up Function
   void signUp() {
+    // Form Validation
     if (!_formKey.currentState!.validate()) {
       return;
     }
 
+    // Terms & Conditions Validation
     if (!isAgreed) {
       Get.snackbar(
         'Warning',
@@ -68,13 +73,14 @@ class _SignUpScreenState extends State<SignUpScreen> {
       return;
     }
 
-    debugPrint('First Name: ${firstNameController.text}');
-    debugPrint('Last Name: ${lastNameController.text}');
-    debugPrint('Email: ${emailController.text}');
-    debugPrint('Address: ${addressController.text}');
-    debugPrint('Password: ${passwordController.text}');
-
-    Get.to(() => VerifyScreen());
+    // Sign Up API Call
+    authController.signup(
+      firstName: firstNameController.text.trim(),
+      lastName: lastNameController.text.trim(),
+      address: addressController.text.trim(),
+      gmail: emailController.text.trim(),
+      password: passwordController.text,
+    );
   }
 
   @override
@@ -94,10 +100,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
                   const SizedBox(height: 50),
 
+                  // Heading
                   AuthHeading(
                     text: AuthText.sinUpHeading,
                   ),
 
+                  // Description
                   AuthDescription(
                     text: AuthText.sinUpDescription,
                   ),
@@ -136,15 +144,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
                   const SizedBox(height: 10),
 
-                  // Email
+                  // Email Address
                   LabelText(text: 'Email Address'),
 
                   CustomTextField(
                     hint: 'Enter your email',
                     controller: emailController,
                     keyboardType: TextInputType.emailAddress,
-                    // prefixIcon: const Icon(Icons.email_outlined),
-
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
                         return 'Email is required';
@@ -184,7 +190,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     hint: 'Enter your password',
                     controller: passwordController,
                     isPassword: true,
-
                     validator: (value) {
                       if (value == null || value.isEmpty) {
                         return 'Password is required';
@@ -207,7 +212,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     hint: 'Enter your confirm password',
                     controller: confirmPasswordController,
                     isPassword: true,
-
                     validator: (value) {
                       if (value == null || value.isEmpty) {
                         return 'Confirm password is required';
@@ -224,10 +228,19 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   const SizedBox(height: 10),
 
                   // Terms & Conditions
-                  ChackBox(text: 'I agree to the Terms & Conditions and Privacy Policy.'),
+                  ChackBox(
+                    text: 'I agree to the Terms & Conditions and Privacy Policy.',
+                    value: isAgreed,
+                    onChanged: (value) {
+                      setState(() {
+                        isAgreed = value;
+                      });
+                    },
+                  ),
 
                   const SizedBox(height: 10),
 
+                  // Divider
                   OrDivider(),
 
                   const SizedBox(height: 10),
@@ -258,11 +271,21 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   // Continue Button
                   SizedBox(
                     width: double.infinity,
-                    child: CustomButton(
-                      text: 'Continue',
-                      onTap: signUp,
+                    child: Obx(
+                          () => CustomButton(
+                        text: authController.isLoading.value
+                            ? 'Loading...'
+                            : 'Continue',
+                        onTap: () {
+                          if (authController.isLoading.value) return;
+
+                          signUp();
+                        },
+                      ),
                     ),
                   ),
+
+                  const SizedBox(height: 20),
                 ],
               ),
             ),

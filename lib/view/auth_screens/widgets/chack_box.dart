@@ -2,21 +2,17 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../../constant/colors.dart';
-
-class ChackBox extends StatefulWidget {
-
+class ChackBox extends StatelessWidget {
   final String text;
-  const ChackBox({super.key, required this.text});
+  final bool value;
+  final ValueChanged<bool> onChanged;
 
-  @override
-  State<ChackBox> createState() =>
-      _ChackBoxState();
-}
-
-class _ChackBoxState
-    extends State<ChackBox> {
-  bool isRememberPassword = false;
+  const ChackBox({
+    super.key,
+    required this.text,
+    required this.value,
+    required this.onChanged,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -26,8 +22,8 @@ class _ChackBoxState
           width: 16,
           height: 16,
           child: Checkbox(
-            value: isRememberPassword,
-            activeColor: Color(0xFF22C55E),
+            value: value,
+            activeColor: const Color(0xFF22C55E),
             side: const BorderSide(
               color: Color(0xFF22C55E),
               width: 1.2,
@@ -35,18 +31,19 @@ class _ChackBoxState
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(4),
             ),
-            onChanged: (value) {
-              setState(() {
-                isRememberPassword = value ?? false;
-              });
+            onChanged: (newValue) {
+              onChanged(newValue ?? false);
             },
           ),
         ),
         const SizedBox(width: 8),
-         Text(widget.text,
-          style: GoogleFonts.poppins(
-            fontSize: 12,
-            color: Color(0xFF344054),
+        Expanded(
+          child: Text(
+            text,
+            style: GoogleFonts.poppins(
+              fontSize: 12,
+              color: const Color(0xFF344054),
+            ),
           ),
         ),
       ],
