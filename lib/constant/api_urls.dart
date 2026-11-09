@@ -1,0 +1,15 @@
+class ApiUrls {
+  static const String baseUrl =
+      'https://taskmanagment.nahid.cc/api/v1';
+
+  // Authentication API
+  static const String login = '$baseUrl/auth/signin';
+
+  static const String signUp = '$baseUrl/auth/signup';
+
+  static const String verifyOtp = '$baseUrl/auth/verify-otp';
+
+  // static const String forgotPassword = '$baseUrl/forgot-password';
+  //
+  // static const String resetPassword = '$baseUrl/reset-password';
+}

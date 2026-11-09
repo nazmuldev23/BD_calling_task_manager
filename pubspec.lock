@@ -115,16 +115,8 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "8.1.0"
-  gradient_textfield:
-    dependency: "direct main"
-    description:
-      name: gradient_textfield
-      sha256: df7bfc00d701af4449d93f5d26ec49d27744041b6f73c780992790fb9b8ca66c
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.0.1"
   http:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: http
       sha256: "87721a4a50b19c7f1d49001e51409bddc46303966ce89a65af4f4e6004896412"

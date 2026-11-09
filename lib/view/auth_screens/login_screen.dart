@@ -1,12 +1,9 @@
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
-
 import 'package:task_manager/constant/text.dart';
 import 'package:task_manager/utls/custom_button.dart';
 import 'package:task_manager/utls/custom_textfield_widget.dart';
-
 import 'package:task_manager/view/auth_screens/sign_up_screen.dart';
 import 'package:task_manager/view/auth_screens/verify_screen.dart';
 import 'package:task_manager/view/auth_screens/string/auth_strings.dart';
@@ -16,6 +13,7 @@ import 'package:task_manager/view/auth_screens/widgets/auth_heading.dart';
 import 'package:task_manager/view/auth_screens/widgets/chack_box.dart';
 import 'package:task_manager/view/auth_screens/widgets/sign_up_button.dart';
 import 'package:task_manager/view/auth_screens/widgets/label_text.dart';
+import '../../contorller/auth_controller.dart';
 import '../main_screen/main_screen.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -28,6 +26,7 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  final AuthController authController = Get.put(AuthController());
 
   // Form Key
   final _formKey = GlobalKey<FormState>();
@@ -55,40 +54,34 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-
                   const SizedBox(height: 200),
 
                   AuthHeading(text: AuthText.loginHeading),
 
-                  AuthDescription(
-                    text: AuthText.loginDescription,
-                  ),
+                  AuthDescription(text: AuthText.loginDescription),
 
                   const SizedBox(height: 10),
 
                   LabelText(text: 'Email Address'),
 
-
-                CustomTextField(
-                  hint: 'Enter your email',
-                  // labelText: 'Email Address',
-                  controller: emailController,
-                  keyboardType: TextInputType.emailAddress,
-                  // prefixIcon: const Icon(Icons.email_outlined),
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Email is required';
-                    }
-
-                    if (!RegExp(
-                      r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
-                    ).hasMatch(value)) {
-                      return 'Enter a valid email';
-                    }
-
-                    return null;
-                  },
-                ),
+                  CustomTextField(
+                    hint: 'Enter your email',
+                    // labelText: 'Email Address',
+                    controller: emailController,
+                    keyboardType: TextInputType.emailAddress,
+                    // prefixIcon: const Icon(Icons.email_outlined),
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Email is required';
+                      }
+                      if (!RegExp(
+                        r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
+                      ).hasMatch(value)) {
+                        return 'Enter a valid email';
+                      }
+                      return null;
+                    },
+                  ),
 
                   const SizedBox(height: 10),
 
@@ -155,28 +148,23 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ),
                   ),
-
                   Center(
                     child: SizedBox(
                       width: double.infinity,
-                      child: CustomButton(
-                        text: 'Log In',
-                        onTap: () {
-                          if (_formKey.currentState!.validate()) {
-
-                            // Validation successful
-
-                            debugPrint(
-                              'Email: ${emailController.text}',
-                            );
-
-                            debugPrint(
-                              'Password: ${passwordController.text}',
-                            );
-
-                            Get.offAll(() => MainScreen());
-                          }
-                        },
+                      child: Obx(
+                        () => CustomButton(
+                          text: authController.isLoading.value
+                              ? 'Loading...'
+                              : 'Log In',
+                          onTap: () {
+                            if (_formKey.currentState!.validate()) {
+                              authController.login(
+                                email: emailController.text.trim(),
+                                password: passwordController.text,
+                              );
+                            }
+                          },
+                        ),
                       ),
                     ),
                   ),
