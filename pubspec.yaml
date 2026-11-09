@@ -21,6 +21,7 @@ dependencies:
   get: ^4.7.3
   lottie: ^3.3.3
   http: ^1.6.0
+  get_storage: ^2.1.1
 
 
 dev_dependencies:

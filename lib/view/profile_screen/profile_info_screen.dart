@@ -1,11 +1,14 @@
 
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:http/http.dart' as box;
 import 'package:task_manager/view/profile_screen/widgets/info_section.dart';
 import 'package:task_manager/view/profile_screen/widgets/profile_avatar.dart';
 
 import '../../constant/colors.dart';
 import '../../constant/strings.dart';
 import '../../constant/text.dart';
+import '../../contorller/user_controller.dart';
 import '../../utls/custom_back_button.dart';
 
 class ProfileInfoScreen extends StatefulWidget {
@@ -25,6 +28,8 @@ class ProfileInfoScreen extends StatefulWidget {
 }
 
 class _ProfileInfoScreenState extends State<ProfileInfoScreen> {
+  //get user info
+  final userController = Get.find<UserController>();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -85,7 +90,7 @@ class _ProfileInfoScreenState extends State<ProfileInfoScreen> {
                   ProfileAvatar(),
                   SizedBox(height: 10),
                   MediumText(
-                    text: 'Mojahid',
+                    text: '${userController.firstName} ${userController.lastName}',
                     fontWeight: FontWeight.w600,
                     fontSize: 20,
                     letterSpacing: 0,
@@ -95,17 +100,17 @@ class _ProfileInfoScreenState extends State<ProfileInfoScreen> {
             ),
 
             InfoSection(
-              text: 'Mojahid',
+              text: '${userController.firstName} ${userController.lastName}',
               icon: Icons.account_circle_outlined,
             ),
 
             InfoSection(
-              text: 'Samaltman@gmail.com',
+              text: userController.gmail,
               icon: Icons.alternate_email,
             ),
 
             InfoSection(
-              text: '1234 Elm Street, Springfield, IL',
+              text: userController.address,
               icon: Icons.add_location_alt_outlined,
             ),
           ],

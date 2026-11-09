@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:task_manager/view/auth_screens/login_screen.dart';
 import 'package:task_manager/view/auth_screens/new_password_screen.dart';
 import 'package:task_manager/view/auth_screens/otp_screen.dart';
@@ -12,8 +13,14 @@ import 'package:task_manager/view/onboarding_screen/onboarding_3.dart';
 import 'package:task_manager/view/splash_view/splash_screen.dart';
 
 import 'constant/colors.dart';
+import 'contorller/user_controller.dart';
 
-void main() {
+void main() async{
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await GetStorage.init();
+  Get.put(UserController(), permanent: true);
+
   runApp(const MyApp());
 }
 
