@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -6,7 +7,11 @@ class OtpTextField extends StatefulWidget {
   final int length;
   final ValueChanged<String>? onCompleted;
 
-  const OtpTextField({super.key, this.length = 6, this.onCompleted});
+  const OtpTextField({
+    super.key,
+    this.length = 6,
+    this.onCompleted,
+  });
 
   @override
   State<OtpTextField> createState() => _OtpTextFieldState();
@@ -20,9 +25,52 @@ class _OtpTextFieldState extends State<OtpTextField> {
   void initState() {
     super.initState();
 
-    controllers = List.generate(widget.length, (_) => TextEditingController());
+    controllers = List.generate(
+      widget.length,
+          (_) => TextEditingController(),
+    );
 
-    focusNodes = List.generate(widget.length, (_) => FocusNode());
+    focusNodes = List.generate(
+      widget.length,
+          (_) => FocusNode(),
+    );
+  }
+
+  String get otp {
+    return controllers.map((e) => e.text).join();
+  }
+
+  void updateOTP(int index, String value) {
+    if (value.length > 1) {
+      final digits = value.replaceAll(RegExp(r'\D'), '');
+
+      for (int i = 0; i < widget.length; i++) {
+        controllers[i].text =
+        i < digits.length ? digits[i] : '';
+      }
+
+      final nextIndex = digits.length >= widget.length
+          ? widget.length - 1
+          : digits.length;
+
+      focusNodes[nextIndex].requestFocus();
+    } else if (value.isNotEmpty) {
+      if (index < widget.length - 1) {
+        focusNodes[index + 1].requestFocus();
+      } else {
+        focusNodes[index].unfocus();
+      }
+    } else if (index > 0) {
+      focusNodes[index - 1].requestFocus();
+    }
+
+    final currentOtp = otp;
+
+    if (currentOtp.length == widget.length) {
+      widget.onCompleted?.call(currentOtp);
+    } else {
+      widget.onCompleted?.call('');
+    }
   }
 
   @override
@@ -64,33 +112,26 @@ class _OtpTextFieldState extends State<OtpTextField> {
               keyboardType: TextInputType.number,
               textAlign: TextAlign.center,
               maxLength: 1,
-              style: GoogleFonts.poppins(fontSize: 16,fontWeight: FontWeight.w500,color: Color(0xFF6B7280)),
+              style: GoogleFonts.poppins(
+                fontSize: 16,
+                fontWeight: FontWeight.w500,
+                color: const Color(0xFF6B7280),
+              ),
               decoration: const InputDecoration(
                 counterText: '',
                 border: InputBorder.none,
                 contentPadding: EdgeInsets.zero,
                 hintText: '●',
-                hintStyle: TextStyle(fontSize: 14, color: Color(0xFF6B7280)),
+                hintStyle: TextStyle(
+                  fontSize: 14,
+                  color: Color(0xFF6B7280),
+                ),
               ),
-              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+              inputFormatters: [
+                FilteringTextInputFormatter.digitsOnly,
+              ],
               onChanged: (value) {
-                if (value.isNotEmpty) {
-                  if (index < widget.length - 1) {
-                    focusNodes[index + 1].requestFocus();
-                  } else {
-                    focusNodes[index].unfocus();
-                  }
-                } else if (index > 0) {
-                  focusNodes[index - 1].requestFocus();
-                }
-
-                final otp = controllers
-                    .map((controller) => controller.text)
-                    .join();
-
-                if (otp.length == widget.length) {
-                  widget.onCompleted?.call(otp);
-                }
+                updateOTP(index, value);
               },
             ),
           ),

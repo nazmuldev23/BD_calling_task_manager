@@ -1,20 +1,22 @@
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:task_manager/view/auth_screens/otp_screen.dart';
 
 import '../constant/api_urls.dart';
 import '../data/models/sign_up_model.dart';
+import '../data/models/verify_otp_model.dart';
 import '../data/services/api_service.dart';
 import '../data/models/login_model.dart';
 
-import '../view/auth_screens/verify_screen.dart';
+import '../view/auth_screens/otp_screen.dart';
+import '../view/auth_screens/login_screen.dart';
 import '../view/main_screen/main_screen.dart';
 
 class AuthController extends GetxController {
   final isLoading = false.obs;
 
   // ================= LOGIN =================
+
 
   Future<void> login({
     required String email,
@@ -26,10 +28,12 @@ class AuthController extends GetxController {
       final response = await ApiService.post(
         ApiUrls.login,
         {
-          'email': email,
+          'gmail': email.trim(),
           'password': password,
         },
       );
+
+      debugPrint('Login Response: $response');
 
       final loginModel = LoginModel.fromJson(response);
 
@@ -45,11 +49,17 @@ class AuthController extends GetxController {
         Get.snackbar('Login Failed', loginModel.message);
       }
     } catch (e) {
-      Get.snackbar('Login Failed', e.toString());
+      debugPrint('Login Error: $e');
+
+      Get.snackbar(
+        'Login Failed',
+        e.toString(),
+      );
     } finally {
       isLoading.value = false;
     }
   }
+
 
   // ================= SIGN UP =================
 
@@ -77,14 +87,11 @@ class AuthController extends GetxController {
       final signupModel = SignupModel.fromJson(response);
 
       if (signupModel.success) {
-        Get.snackbar(
-          'Success',
-          signupModel.message,
-        );
+        Get.snackbar('Success', signupModel.message);
 
         Get.to(
-              () => OtpScreen(),
-          arguments: signupModel.data?.gmail ?? gmail.trim(),
+              () => const OtpScreen(),
+          arguments: gmail.trim(),
         );
       } else {
         Get.snackbar(
@@ -93,12 +100,59 @@ class AuthController extends GetxController {
         );
       }
     } catch (e) {
-      Get.snackbar(
-        'Sign Up Failed',
-        e.toString(),
-      );
+      Get.snackbar('Sign Up Failed', e.toString());
     } finally {
       isLoading.value = false;
     }
   }
+
+  // ================= VERIFY OTP =================
+
+
+  Future<bool> verifyOtp({
+    required String gmail,
+    required String otp,
+  }) async {
+    try {
+      isLoading.value = true;
+
+      debugPrint('========== OTP VERIFICATION ==========');
+      debugPrint('Gmail: ${gmail.trim()}');
+      debugPrint('OTP: ${otp.trim()}');
+      debugPrint('Purpose: VERIFICATION');
+
+      final response = await ApiService.post(
+        ApiUrls.verifyOtp,
+        {
+          'gmail': gmail.trim(),
+          'otp': otp.trim(),
+          'purpose': 'VERIFICATION',
+        },
+      );
+
+      debugPrint('API Response: $response');
+
+      final verifyModel = VerifyOtpModel.fromJson(response);
+
+      if (verifyModel.success) {
+        Get.snackbar('Success', verifyModel.message);
+        return true;
+      } else {
+        Get.snackbar('Verification Failed', verifyModel.message);
+        return false;
+      }
+    } catch (e) {
+      debugPrint('OTP Verification Error: $e');
+
+      Get.snackbar(
+        'OTP Verification Failed',
+        e.toString(),
+      );
+
+      return false;
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
 }
