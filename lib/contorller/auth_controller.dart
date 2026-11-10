@@ -18,7 +18,10 @@ class AuthController extends GetxController {
 
   // ================= LOGIN =================
 
-  Future<void> login({required String email, required String password}) async {
+  Future<void> login({
+    required String email,
+    required String password,
+  }) async {
     try {
       isLoading.value = true;
 
@@ -31,7 +34,18 @@ class AuthController extends GetxController {
 
       final loginModel = LoginModel.fromJson(response);
 
-      if (loginModel.success && loginModel.data?.accessToken != null) {
+      if (loginModel.success &&
+          loginModel.data?.accessToken != null) {
+
+        // Token Save
+        final box = GetStorage();
+
+        await box.write(
+          'token',
+          loginModel.data!.accessToken,
+        );
+
+        // User Data Save
         final userController = Get.find<UserController>();
 
         await userController.saveUserData(
@@ -45,18 +59,22 @@ class AuthController extends GetxController {
           address: userController.address,
         );
 
+        debugPrint('Token Saved: ${box.read('token')}');
         debugPrint('Home User: ${userController.userData}');
 
         Get.snackbar('Success', loginModel.message);
 
         Get.offAll(() => MainScreen());
+
       } else {
         Get.snackbar('Login Failed', loginModel.message);
       }
+
     } catch (e) {
       debugPrint('Login Error: $e');
 
       Get.snackbar('Login Failed', e.toString());
+
     } finally {
       isLoading.value = false;
     }

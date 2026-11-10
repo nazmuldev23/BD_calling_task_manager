@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:task_manager/constant/images.dart';
 import 'package:task_manager/view/profile_screen/help_and_support_screen.dart';
 import 'package:task_manager/view/profile_screen/privacy_policy_screen.dart';
@@ -122,29 +123,38 @@ class ProfileBar extends StatelessWidget {
                     ),
 
                     //Log Out
+
                     MenuCard(
                       text: 'Log Out',
                       onTap: () {
                         Get.dialog(
                           CustomAlertDialog(
-                            onConfirm: () {
+                            onConfirm: () async {
+
+                              // Remove Login Token
+                              final box = GetStorage();
+                              await box.remove('token');
+
+                              // Close Warning Dialog
+                              Get.back();
+
+                              // Show Success Dialog
                               Get.dialog(
                                 CustomAlertDialog(
                                   onConfirm: () {
                                     Get.offAll(() => LoginScreen());
                                   },
                                   title: 'Success',
-                                  content:
-                                      'You have been logged out successfully.',
+                                  content: 'You have been logged out successfully.',
                                   icon: Image.asset(AppIcons.successful),
                                   showCancelButton: false,
                                   confirmButtonText: 'Ok',
                                 ),
+                                barrierDismissible: false,
                               );
                             },
                             title: 'Warning',
-                            content:
-                                'Are you sure you want to log out of your account?',
+                            content: 'Are you sure you want to log out of your account?',
                             icon: Icon(AppIcons.warning),
                             showCancelButton: true,
                           ),
@@ -153,6 +163,7 @@ class ProfileBar extends StatelessWidget {
                       icon: Icons.logout,
                       showArrow: false,
                     ),
+
                   ],
                 ),
               ),
