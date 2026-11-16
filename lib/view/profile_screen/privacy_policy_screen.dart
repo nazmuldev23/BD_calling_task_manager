@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:task_manager/view/profile_screen/widgets/terms_sections.dart';
-
 import '../../constant/strings.dart';
 import '../../constant/text.dart';
 import '../../data/privacy_policy_data.dart';
@@ -38,7 +37,6 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
           ),
         ),
       ),
-
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(16),
@@ -51,7 +49,6 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
                 fontSize: 14,
                 letterSpacing: 0,
               ),
-
               Text(
                 'Your privacy is important to us. This Privacy Policy outlines how the Task Manager App handles your information and protects your data.',
                 style: GoogleFonts.poppins(
@@ -60,16 +57,13 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
                   color: const Color(0xFF333333),
                 ),
               ),
-
               const SizedBox(height: 22),
-
               ListView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 itemCount: PrivacyPolicyList.items.length,
                 itemBuilder: (context, index) {
                   final item = PrivacyPolicyList.items[index];
-
                   return TermsSection<PrivacyPolicyData>(
                     data: item,
                     title: item.title,

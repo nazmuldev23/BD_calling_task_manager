@@ -112,7 +112,13 @@ class AuthController extends GetxController {
 
         Get.snackbar('Success', signupModel.message);
 
-        Get.to(() => const OtpScreen(), arguments: gmail.trim());
+        Get.to(
+              () => const OtpScreen(),
+          arguments: {
+            'gmail': gmail,
+            'purpose': 'VERIFICATION',
+          },
+        );
       } else {
         Get.snackbar('Sign Up Failed', signupModel.message);
       }
@@ -125,38 +131,90 @@ class AuthController extends GetxController {
 
   // ================= VERIFY OTP =================
 
-  Future<bool> verifyOtp({required String gmail, required String otp}) async {
+
+  Future<bool> verifyOtp({
+    required String gmail,
+    required String otp,
+    required String purpose,
+  }) async {
     try {
       isLoading.value = true;
 
-      debugPrint('========== OTP VERIFICATION ==========');
-      debugPrint('Gmail: ${gmail.trim()}');
-      debugPrint('OTP: ${otp.trim()}');
-      debugPrint('Purpose: VERIFICATION');
+      final response = await ApiService.post(
+        ApiUrls.verifyOtp,
+        {
+          'gmail': gmail,
+          'otp': otp,
+          'purpose': purpose,
+        },
+      );
 
-      final response = await ApiService.post(ApiUrls.verifyOtp, {
-        'gmail': gmail.trim(),
-        'otp': otp.trim(),
-        'purpose': 'VERIFICATION',
-      });
-
-      debugPrint('API Response: $response');
-
-      final verifyModel = VerifyOtpModel.fromJson(response);
-
-      if (verifyModel.success) {
-        Get.snackbar('Success', verifyModel.message);
+      if (response['success'] == true) {
         return true;
-      } else {
-        Get.snackbar('Verification Failed', verifyModel.message);
-        return false;
       }
-    } catch (e) {
-      debugPrint('OTP Verification Error: $e');
 
-      Get.snackbar('OTP Verification Failed', e.toString());
+      Get.snackbar(
+        'Failed',
+        response['message'] ?? 'OTP verification failed',
+        snackPosition: SnackPosition.BOTTOM,
+      );
 
       return false;
+    } catch (e) {
+      Get.snackbar(
+        'Verification Error',
+        e.toString().replaceFirst('Exception: ', ''),
+        snackPosition: SnackPosition.BOTTOM,
+      );
+
+      return false;
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+// ================= Forgot Password=================
+  Future<bool> forgotPassword(String gmail) async {
+    try {
+      isLoading.value = true;
+
+      final response = await ApiService.post(
+        ApiUrls.forgotPassword,
+        {
+          'gmail': gmail.trim(),
+        },
+      );
+
+      debugPrint('========== FORGOT PASSWORD ==========');
+      debugPrint('Email: $gmail');
+      debugPrint('Response: $response');
+      debugPrint('Success: ${response['success']}');
+      debugPrint('Message: ${response['message']}');
+      debugPrint('=====================================');
+
+      if (response['success'] == true) {
+        return true;
+      }
+
+      Get.snackbar(
+        'Failed',
+        response['message']?.toString() ?? 'Email verification failed',
+        snackPosition: SnackPosition.BOTTOM,
+      );
+
+      return false;
+
+    } catch (e) {
+      debugPrint('FORGOT PASSWORD ERROR: $e');
+
+      Get.snackbar(
+        'Failed',
+        e.toString().replaceFirst('Exception: ', ''),
+        snackPosition: SnackPosition.BOTTOM,
+      );
+
+      return false;
+
     } finally {
       isLoading.value = false;
     }

@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:get/get.dart';
 
 import 'package:task_manager/view/auth_screens/login_screen.dart';
@@ -11,6 +12,7 @@ import 'package:task_manager/view/auth_screens/widgets/chack_box.dart';
 import 'package:task_manager/view/auth_screens/widgets/sign_up_button.dart';
 import 'package:task_manager/view/auth_screens/widgets/label_text.dart';
 
+import '../../constant/colors.dart';
 import '../../contorller/auth_controller.dart';
 import '../../constant/text.dart';
 import '../../utls/custom_button.dart';
@@ -271,21 +273,26 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   // Continue Button
                   SizedBox(
                     width: double.infinity,
-                    child: Obx(
-                          () => CustomButton(
-                        text: authController.isLoading.value
-                            ? 'Loading...'
-                            : 'Continue',
-                        onTap: () {
-                          if (authController.isLoading.value) return;
+                    child: CustomButton(
+                      text: 'Continue',
+                      onTap: () {
+                        if (authController.isLoading.value) return;
 
-                          signUp();
-                        },
-                      ),
+                        signUp();
+                      },
                     ),
                   ),
 
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 30),
+
+                  Obx(
+                        () => authController.isLoading.value
+                        ? const SpinKitFadingFour(
+                      color: AppColors.primaryColor,
+                      size: 30,
+                    )
+                        : const SizedBox.shrink(),
+                  ),
                 ],
               ),
             ),

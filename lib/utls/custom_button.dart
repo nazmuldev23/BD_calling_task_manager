@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/src/three_bounce.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../constant/colors.dart';
@@ -7,7 +8,7 @@ class CustomButton extends StatelessWidget {
   final String text;
   final VoidCallback onTap;
 
-  const CustomButton({super.key, required this.text, required this.onTap});
+  const CustomButton({super.key, required this.text, required this.onTap, SpinKitThreeBounce? child});
 
   @override
   Widget build(BuildContext context) {

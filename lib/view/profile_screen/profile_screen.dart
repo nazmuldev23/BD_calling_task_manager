@@ -3,9 +3,6 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:task_manager/constant/images.dart';
-import 'package:task_manager/view/profile_screen/help_and_support_screen.dart';
-import 'package:task_manager/view/profile_screen/privacy_policy_screen.dart';
-import 'package:task_manager/view/profile_screen/terms_and_condition_screen.dart';
 import 'package:task_manager/view/profile_screen/widgets/menu_card.dart';
 import 'package:task_manager/view/profile_screen/widgets/profile_avatar.dart';
 

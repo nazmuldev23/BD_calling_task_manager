@@ -1,10 +1,8 @@
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as box;
 import 'package:task_manager/view/profile_screen/widgets/info_section.dart';
 import 'package:task_manager/view/profile_screen/widgets/profile_avatar.dart';
-
 import '../../constant/colors.dart';
 import '../../constant/strings.dart';
 import '../../constant/text.dart';
@@ -103,12 +101,10 @@ class _ProfileInfoScreenState extends State<ProfileInfoScreen> {
               text: '${userController.firstName} ${userController.lastName}',
               icon: Icons.account_circle_outlined,
             ),
-
             InfoSection(
               text: userController.gmail,
               icon: Icons.alternate_email,
             ),
-
             InfoSection(
               text: userController.address,
               icon: Icons.add_location_alt_outlined,

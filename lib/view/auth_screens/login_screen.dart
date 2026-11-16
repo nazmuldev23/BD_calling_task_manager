@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:task_manager/constant/text.dart';
@@ -13,6 +14,7 @@ import 'package:task_manager/view/auth_screens/widgets/auth_heading.dart';
 import 'package:task_manager/view/auth_screens/widgets/chack_box.dart';
 import 'package:task_manager/view/auth_screens/widgets/sign_up_button.dart';
 import 'package:task_manager/view/auth_screens/widgets/label_text.dart';
+import '../../constant/colors.dart';
 import '../../contorller/auth_controller.dart';
 import '../main_screen/main_screen.dart';
 
@@ -161,23 +163,32 @@ class _LoginScreenState extends State<LoginScreen> {
                   Center(
                     child: SizedBox(
                       width: double.infinity,
-                      child: Obx(
-                        () => CustomButton(
-                          text: authController.isLoading.value
-                              ? 'Loading...'
-                              : 'Log In',
-                          onTap: () {
+                      child: CustomButton(
+                        text: 'Log In',
+                        onTap: () {
+                          if (!authController.isLoading.value) {
                             if (_formKey.currentState!.validate()) {
                               authController.login(
                                 email: emailController.text.trim(),
                                 password: passwordController.text,
                               );
                             }
-                          },
-                        ),
+                          }
+                        },
                       ),
                     ),
                   ),
+                  SizedBox(height: 30,),
+                  Obx(
+                        () =>
+                    authController.isLoading.value
+                        ? const SpinKitFadingFour(
+                      color: AppColors.primaryColor,
+                      size: 30,
+                    )
+                        : const SizedBox.shrink(),
+                  ),
+
                 ],
               ),
             ),

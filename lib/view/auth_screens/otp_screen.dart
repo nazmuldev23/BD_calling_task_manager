@@ -12,6 +12,7 @@ import '../../constant/icons.dart';
 import '../../utls/custom_alert_dialog.dart';
 import '../../utls/custom_button.dart';
 import 'login_screen.dart';
+import 'new_password_screen.dart';
 
 class OtpScreen extends StatefulWidget {
   const OtpScreen({super.key});
@@ -30,12 +31,26 @@ class _OtpScreenState extends State<OtpScreen> {
   String otp = '';
 
   late final String gmail;
+  late final String purpose;
+
+  bool get isPasswordReset =>
+      purpose == 'PASSWORD_RESET';
 
   @override
   void initState() {
     super.initState();
 
-    gmail = Get.arguments as String;
+    final arguments = Get.arguments;
+
+    if (arguments is Map) {
+      gmail = arguments['gmail']?.toString() ?? '';
+      purpose = arguments['purpose']?.toString() ??
+          'VERIFICATION';
+    } else {
+      // Old registration navigation compatibility
+      gmail = arguments?.toString() ?? '';
+      purpose = 'VERIFICATION';
+    }
   }
 
   Future<void> verifyOTP() async {
@@ -52,31 +67,42 @@ class _OtpScreenState extends State<OtpScreen> {
     final success = await authController.verifyOtp(
       gmail: gmail,
       otp: otp,
+      purpose: purpose,
     );
 
-    if (success) {
-      Get.dialog(
-        CustomAlertDialog(
-          onConfirm: () {
-            Get.back();
+    if (!success || !mounted) return;
 
+    Get.dialog(
+      CustomAlertDialog(
+        onConfirm: () {
+          Get.back();
+
+          if (isPasswordReset) {
+            Get.off(
+                  () => const NewPasswordScreen(),
+              arguments: gmail,
+            );
+          } else {
             Get.offAll(
                   () => const LoginScreen(),
             );
-          },
-          title: 'Success',
-          content: 'Your email has been verified. Please login.',
-          icon: Image.asset(AppIcons.successful),
-          confirmButtonText: 'OK',
-          showCancelButton: false,
-        ),
-        barrierDismissible: false,
-      );
-    }
+          }
+        },
+        title: 'Success',
+        content: isPasswordReset
+            ? 'Your OTP has been verified. Please reset your password.'
+            : 'Your email has been verified. Please login.',
+        icon: Image.asset(AppIcons.successful),
+        confirmButtonText: 'OK',
+        showCancelButton: false,
+      ),
+      barrierDismissible: false,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
+
     return Scaffold(
       body: SafeArea(
         child: Padding(
@@ -92,7 +118,7 @@ class _OtpScreenState extends State<OtpScreen> {
               ),
 
               AuthDescription(
-                text: AuthText.otpDescription,
+                text: "Please enter the code we've sent to\n$gmail",
               ),
 
               const SizedBox(height: 10),
@@ -114,13 +140,9 @@ class _OtpScreenState extends State<OtpScreen> {
                     text: authController.isLoading.value
                         ? 'Verifying...'
                         : 'Confirm',
-                    onTap: () {
-                      if (authController.isLoading.value) {
-                        return;
-                      }
-
-                      verifyOTP();
-                    },
+                    onTap: authController.isLoading.value
+                        ? () {}
+                        : verifyOTP,
                   ),
                 ),
               ),

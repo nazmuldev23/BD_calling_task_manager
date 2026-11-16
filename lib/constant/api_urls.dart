@@ -9,7 +9,7 @@ class ApiUrls {
 
   static const String verifyOtp = '$baseUrl/auth/verify-otp';
 
-  // static const String forgotPassword = '$baseUrl/forgot-password';
+  static const String forgotPassword = '$baseUrl/auth/forgot-password';
   //
   // static const String resetPassword = '$baseUrl/reset-password';
 }

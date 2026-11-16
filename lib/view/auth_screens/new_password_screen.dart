@@ -10,6 +10,7 @@ import 'login_screen.dart';
 
 class NewPasswordScreen extends StatefulWidget {
   const NewPasswordScreen({super.key});
+
   static const String name = '/new-password-screen';
 
   @override
@@ -32,9 +33,9 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
                 AuthHeading(text: AuthText.newPasswordHeading),
                 AuthDescription(text: AuthText.newPasswordDescription),
                 LabelText(text: 'New Password'),
-                CustomTextField(hint: AuthText.emailHinText,),
+                 PasswordTextField(hint: 'Enter your new password',),
                 LabelText(text: 'New Confirm Password'),
-                PasswordTextField(hint: 'Enter your new password',),
+                PasswordTextField(hint: 'Enter your new confirm password',),
                 Center(
                     child: SizedBox(
                       width: double.infinity,
