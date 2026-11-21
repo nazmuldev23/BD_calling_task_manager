@@ -12,6 +12,8 @@ class ApiUrls {
   static const String forgotPassword = '$baseUrl/auth/forgot-password';
 
   static const String termsAndCondition = '$baseUrl/terms-and-conditions';
+
+  static const String privacyPolicy = '$baseUrl/privacy-policy';
   //
   // static const String resetPassword = '$baseUrl/reset-password';
 }

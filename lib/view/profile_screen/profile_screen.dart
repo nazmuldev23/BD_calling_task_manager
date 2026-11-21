@@ -106,7 +106,7 @@ class ProfileBar extends StatelessWidget {
                     MenuCard(
                       text: 'Privacy policy',
                       onTap: (){
-
+                        Get.to(()=>LegalView(title: 'Privacy policy', apiUrl: ApiUrls.privacyPolicy));
                       },
                       icon: Icons.checklist,
                       showArrow: true,
