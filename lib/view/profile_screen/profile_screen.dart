@@ -93,6 +93,15 @@ class ProfileBar extends StatelessWidget {
                       fontSize: 16,
                       letterSpacing: 0,
                     ),
+                    //About us
+                    MenuCard(
+                      text: 'About Us',
+                      icon: Icons.error_outline,
+                      onTap: (){
+                        Get.to(()=>LegalView(title: 'About Us', apiUrl: ApiUrls.aboutUs));
+                      },
+                      showArrow: true,
+                    ),
                     //Terms & Condition
                     MenuCard(
                       text: 'Terms & Condition',
