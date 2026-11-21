@@ -188,7 +188,6 @@ class _LoginScreenState extends State<LoginScreen> {
                     )
                         : const SizedBox.shrink(),
                   ),
-
                 ],
               ),
             ),

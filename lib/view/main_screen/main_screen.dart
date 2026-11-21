@@ -12,8 +12,8 @@ import '../profile_screen/account_setting_screen.dart';
 import '../profile_screen/change_password_screen.dart';
 import '../profile_screen/edit_profile_screen.dart';
 import '../profile_screen/help_and_support_screen.dart';
-import '../profile_screen/privacy_policy_screen.dart';
-import '../profile_screen/terms_and_condition_screen.dart';
+// import '../profile_screen/privacy_policy_screen.dart';
+// import '../profile_screen/terms_and_condition_screen.dart';
 
 class MainScreen extends StatefulWidget {
   static const String name = '/main-screen';
@@ -90,33 +90,33 @@ class _MainScreenState extends State<MainScreen> {
     });
   }
 // Open Terms & Condition Screen
-  void openTermsAndConditionScreen() {
-    setState(() {
-      previousScreen = 'profileBar';
-
-      detailsScreen = TermsAndConditionScreen(
-        onBack: () {
-          setState(() {
-            detailsScreen = null;
-          });
-        },
-      );
-    });
-  }
+//   void openTermsAndConditionScreen() {
+//     setState(() {
+//       previousScreen = 'profileBar';
+//
+//       detailsScreen = TermsAndConditionScreen(
+//         onBack: () {
+//           setState(() {
+//             detailsScreen = null;
+//           });
+//         },
+//       );
+//     });
+//   }
   // Open Privacy Policy Screen
-  void openPrivacyPolicyScreen() {
-    setState(() {
-      previousScreen = 'profileBar';
-
-      detailsScreen = PrivacyPolicyScreen(
-        onBack: () {
-          setState(() {
-            detailsScreen = null;
-          });
-        },
-      );
-    });
-  }
+  // void openPrivacyPolicyScreen() {
+  //   setState(() {
+  //     previousScreen = 'profileBar';
+  //
+  //     detailsScreen = PrivacyPolicyScreen(
+  //       onBack: () {
+  //         setState(() {
+  //           detailsScreen = null;
+  //         });
+  //       },
+  //     );
+  //   });
+  // }
   // Open Terms & Condition Screen
   void openHelpAndSupportScreen() {
     setState(() {
@@ -193,8 +193,8 @@ void openEditProfile() {
       onBack: goToHome,
       onProfileTap: openProfileScreen,
       onAccountSettingTap: openAccountSettingFromProfileBar,
-      onTermsTap: openTermsAndConditionScreen,
-      onPrivacyPolicyTap: openPrivacyPolicyScreen,
+      // onTermsTap: openTermsAndConditionScreen,
+      // onPrivacyPolicyTap: openPrivacyPolicyScreen,
       onHelpAndSupportTap: openHelpAndSupportScreen,
 
     ),

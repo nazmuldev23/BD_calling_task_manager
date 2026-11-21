@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:task_manager/constant/api_urls.dart';
 import 'package:task_manager/constant/images.dart';
+import 'package:task_manager/view/profile_screen/legal_view.dart';
 import 'package:task_manager/view/profile_screen/widgets/menu_card.dart';
 import 'package:task_manager/view/profile_screen/widgets/profile_avatar.dart';
 
@@ -15,8 +17,6 @@ class ProfileBar extends StatelessWidget {
   final VoidCallback onBack;
   final VoidCallback onProfileTap;
   final VoidCallback onAccountSettingTap;
-  final VoidCallback onTermsTap;
-  final VoidCallback onPrivacyPolicyTap;
   final VoidCallback onHelpAndSupportTap;
 
 
@@ -25,8 +25,6 @@ class ProfileBar extends StatelessWidget {
     required this.onBack,
     required this.onProfileTap,
     required this.onAccountSettingTap,
-    required this.onTermsTap,
-    required this.onPrivacyPolicyTap,
     required this.onHelpAndSupportTap,
   });
 
@@ -95,19 +93,21 @@ class ProfileBar extends StatelessWidget {
                       fontSize: 16,
                       letterSpacing: 0,
                     ),
-
                     //Terms & Condition
                     MenuCard(
                       text: 'Terms & Condition',
-                      onTap: onTermsTap,
                       icon: Icons.article_outlined,
+                      onTap: (){
+                        Get.to(()=>LegalView(title: 'Terms & Condition', apiUrl: ApiUrls.termsAndCondition));
+                      },
                       showArrow: true,
                     ),
-
                     //Privacy policy
                     MenuCard(
                       text: 'Privacy policy',
-                      onTap: onPrivacyPolicyTap,
+                      onTap: (){
+
+                      },
                       icon: Icons.checklist,
                       showArrow: true,
                     ),
