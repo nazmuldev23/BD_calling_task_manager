@@ -4,6 +4,7 @@ import 'package:task_manager/constant/icons.dart';
 import 'package:task_manager/constant/text.dart';
 import 'package:task_manager/utls/custom_alert_dialog.dart';
 import 'package:task_manager/utls/custom_textfield_widget.dart';
+import 'package:task_manager/view/add_task/widget/custom_status_button.dart';
 import 'package:task_manager/view/main_screen/main_screen.dart';
 import '../../utls/custom_back_button.dart';
 import '../../constant/strings.dart';
@@ -20,9 +21,12 @@ class AddTaskScreen extends StatefulWidget {
 
 class _AddTaskScreenState extends State<AddTaskScreen> {
 
+  String selectedStatus = 'pending';
+
 
   final TextEditingController titleController = TextEditingController();
   final TextEditingController descriptionController = TextEditingController();
+
 
 
   @override
@@ -132,6 +136,20 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                 controller: descriptionController,
                 hint: 'e.g. Include logo, navigation, and CTA button with brand color',
               ),
+            ),
+            MediumText(
+              text: 'Status',
+              fontWeight: FontWeight.w500,
+              fontSize: 14,
+              letterSpacing: 0,
+            ),
+            StatusButton(
+              selectedStatus: selectedStatus,
+              onChanged: (value) {
+                setState(() {
+                  selectedStatus = value;
+                });
+              },
             ),
             CustomButton(text: 'Save Task', onTap: _saveTask),
           ],
