@@ -13,13 +13,74 @@ class AddTaskScreen extends StatefulWidget {
   final VoidCallback onBack;
   const AddTaskScreen({super.key, required this.onBack});
 
-  static const String name = '/add-task-screen';
 
   @override
   State<AddTaskScreen> createState() => _AddTaskScreenState();
 }
 
 class _AddTaskScreenState extends State<AddTaskScreen> {
+
+
+  final TextEditingController titleController = TextEditingController();
+  final TextEditingController descriptionController = TextEditingController();
+
+
+  @override
+  void dispose(){
+    titleController.dispose();
+    descriptionController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _saveTask() async {
+    final title = titleController.text.trim();
+    final description = descriptionController.text.trim();
+    //title and description validation
+    if (title.isEmpty && description.isEmpty) {
+      Get.dialog(
+        CustomAlertDialog(
+          onConfirm: () => Get.back(),
+          title: 'Warning',
+          content: 'Please enter your title and description',
+          icon: Icon(AppIcons.warning),
+          showCancelButton: false,
+          confirmButtonText: 'OK',
+        ),
+      );
+      return;
+    }
+    //title validation
+    if (title.isEmpty) {
+      Get.dialog(
+          CustomAlertDialog(
+            onConfirm: () => Get.back(),
+            title: 'Warning',
+            content: 'Please enter your title',
+            icon: Icon(AppIcons.warning),
+            showCancelButton: false,
+            confirmButtonText: 'Ok',
+          )
+      );
+    }
+    //description validation
+    if (description.isEmpty) {
+      Get.dialog(
+          CustomAlertDialog(
+            onConfirm: () => Get.back(),
+            title: 'Warning',
+            content: 'Please enter your description',
+            icon: Icon(AppIcons.warning),
+            showCancelButton: false,
+            confirmButtonText: 'Ok',
+          )
+      );
+    }
+
+    FocusScope.of(context).unfocus();
+  }
+
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -55,7 +116,10 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
               fontSize: 14,
               letterSpacing: 0,
             ),
-            CustomTextField(hint: 'e.g. Design Landing Page Header'),
+            CustomTextField(
+              controller: titleController,
+                hint: 'e.g. Design Landing Page Header'
+            ),
             MediumText(
               text: 'Description',
               fontWeight: FontWeight.w500,
@@ -65,23 +129,11 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
             SizedBox(
               height: 80,
               child: CustomTextField(
-                hint:
-                    'e.g. Include logo, navigation, and CTA button with brand color',
+                controller: descriptionController,
+                hint: 'e.g. Include logo, navigation, and CTA button with brand color',
               ),
             ),
-            CustomButton(text: 'Save Task', onTap: (){
-              Get.dialog(
-                CustomAlertDialog(
-                  onConfirm: () { 
-                    Get.dialog(
-                      CustomAlertDialog(onConfirm: (){
-                        Get.offAll(MainScreen());
-                      }, title: 'Success', content: 'Your task has been added successfully.',confirmButtonText:'Ok', icon: Image.asset(AppIcons.successful), showCancelButton: false)
-                    );
-                  },
-                  title: 'Warning', content: 'Are you sure you want to Add this task?', icon: Icon(AppIcons.warning), showCancelButton: true,)
-              );
-            }),
+            CustomButton(text: 'Save Task', onTap: _saveTask),
           ],
         ),
       ),
