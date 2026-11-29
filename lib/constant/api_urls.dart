@@ -16,6 +16,8 @@ class ApiUrls {
   static const String privacyPolicy = '$baseUrl/privacy-policy';
 
   static const String aboutUs = '$baseUrl/about-us';
+
+  static const String tasks = "$baseUrl/tasks";
   //
   // static const String resetPassword = '$baseUrl/reset-password';
 }

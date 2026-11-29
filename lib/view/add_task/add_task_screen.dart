@@ -81,6 +81,16 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
     }
 
     FocusScope.of(context).unfocus();
+    Get.dialog(
+    CustomAlertDialog(
+      onConfirm: () => Get.back(),
+      title: 'Success',
+      content: 'Task created successfully!',
+      icon: Image.asset(AppIcons.successful),
+      showCancelButton: false,
+      confirmButtonText: 'OK',
+    ),
+  );
   }
 
 
