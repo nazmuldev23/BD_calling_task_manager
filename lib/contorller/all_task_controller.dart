@@ -8,7 +8,7 @@ import '../constant/local_storage.dart';
 import '../data/models/task_model.dart';
 import '../utls/custom_toast_message.dart';
 
-class GetAllTaskController extends GetxController {
+class AllTaskController extends GetxController {
 
   final StorageService _storageService = StorageService();
 
@@ -35,27 +35,45 @@ class GetAllTaskController extends GetxController {
       if (isLoading.value) return;
       isLoading(true);
     } else {
-      if (isLoadingMore.value || isLoading.value || !hasNext.value) return;
+      if (isLoadingMore.value || isLoading.value || !hasNext.value) {
+        return;
+      }
       isLoadingMore(true);
     }
 
     final page = refresh ? 1 : _currentPage + 1;
 
     try {
-      String token = _storageService.read<String>('access_token') ?? '';
+      final token =
+          _storageService.read<String>('access_token') ?? '';
 
-      var response = await http.get(
-        Uri.parse("${ApiUrls.tasks}?page=$page&limit=$_limit"),
+      // Token check
+      if (token.trim().isEmpty) {
+        CustomToast.showToast(
+          'Token not found. Please login again.',
+          isError: true,
+        );
+        return;
+      }
+
+      print('Token length: ${token.length}');
+
+      final response = await http.get(
+        Uri.parse('${ApiUrls.tasks}?page=$page&limit=$_limit'),
         headers: {
+          'Accept': 'application/json',
           'Content-Type': 'application/json',
           'Authorization': 'Bearer $token',
         },
       );
 
-      var responseBody = jsonDecode(response.body);
-      print("get tasks ========== ${response.statusCode} ${response.body}");
+      print('GET Status: ${response.statusCode}');
+      print('GET Response: ${response.body}');
 
-      if (responseBody['success'] == true) {
+      final responseBody = jsonDecode(response.body);
+
+      if (response.statusCode == 200 &&
+          responseBody['success'] == true) {
         final data = responseBody['data'] ?? {};
         final pagination = data['pagination'] ?? {};
 
@@ -65,24 +83,31 @@ class GetAllTaskController extends GetxController {
             .toList();
 
         if (refresh) {
-          tasks.value = newTasks;
+          tasks.assignAll(newTasks);
         } else {
           tasks.addAll(newTasks);
         }
 
         _currentPage = pagination['current_page'] ?? page;
         hasNext.value = pagination['has_next'] == true;
-        totalRecords.value = pagination['total_records'] ?? tasks.length;
+        totalRecords.value =
+            pagination['total_records'] ?? tasks.length;
       } else {
-        String errorMessage = responseBody['message'] ?? 'Failed to load tasks';
-        CustomToast.showToast(errorMessage, isError: true);
+        final message =
+            responseBody['message'] ?? 'Failed to load tasks';
+
+        CustomToast.showToast(
+          message,
+          isError: true,
+        );
       }
     } catch (error) {
+      print('Fetch tasks error: $error');
+
       CustomToast.showToast(
-        "Something went wrong. Please check your connection.",
+        'Something went wrong. Please check your connection.',
         isError: true,
       );
-      print("Fetch tasks error: $error");
     } finally {
       isLoading(false);
       isLoadingMore(false);

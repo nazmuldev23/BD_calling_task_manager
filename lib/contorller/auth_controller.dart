@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -6,15 +7,16 @@ import 'package:task_manager/contorller/user_controller.dart';
 import '../constant/api_urls.dart';
 import '../data/models/sign_up_model.dart';
 import '../data/models/verify_otp_model.dart';
-import '../data/services/api_service.dart';
 import '../data/models/login_model.dart';
+import '../data/services/api_service.dart';
 
 import '../view/auth_screens/otp_screen.dart';
-import '../view/auth_screens/login_screen.dart';
 import '../view/main_screen/main_screen.dart';
 
 class AuthController extends GetxController {
   final isLoading = false.obs;
+
+  final GetStorage _box = GetStorage();
 
   // ================= LOGIN =================
 
@@ -25,56 +27,73 @@ class AuthController extends GetxController {
     try {
       isLoading.value = true;
 
-      final response = await ApiService.post(ApiUrls.login, {
-        'gmail': email.trim(),
-        'password': password,
-      });
+      final response = await ApiService.post(
+        ApiUrls.login,
+        {
+          'gmail': email.trim(),
+          'password': password,
+        },
+      );
 
       debugPrint('Login Response: $response');
 
       final loginModel = LoginModel.fromJson(response);
 
       if (loginModel.success &&
-          loginModel.data?.accessToken != null) {
+          loginModel.data?.accessToken != null &&
+          loginModel.data!.accessToken!.isNotEmpty) {
 
-        // Token Save
-        final box = GetStorage();
+        // Save Access Token
+        final token = loginModel.data!.accessToken!;
 
-        await box.write(
-          'token',
-          loginModel.data!.accessToken,
-        );
+        await _box.write('access_token', token);
 
-        // User Data Save
+        // Verify Token Saved
+        final savedToken = _box.read<String>('access_token');
+
+        debugPrint('Token Saved: ${savedToken != null}');
+        debugPrint('Token Length: ${savedToken?.length ?? 0}');
+
+        // Save User Data
         final userController = Get.find<UserController>();
 
         await userController.saveUserData(
-          firstName: loginModel.data?.user?.firstName?.trim().isNotEmpty == true
+          firstName:
+          loginModel.data?.user?.firstName?.trim().isNotEmpty == true
               ? loginModel.data!.user!.firstName!.trim()
               : userController.firstName,
-          lastName: loginModel.data?.user?.lastName?.trim().isNotEmpty == true
+          lastName:
+          loginModel.data?.user?.lastName?.trim().isNotEmpty == true
               ? loginModel.data!.user!.lastName!.trim()
               : userController.lastName,
           gmail: email.trim(),
           address: userController.address,
         );
 
-        debugPrint('Token Saved: ${box.read('token')}');
         debugPrint('Home User: ${userController.userData}');
 
-        Get.snackbar('Success', loginModel.message);
+        Get.snackbar(
+          'Success',
+          loginModel.message,
+          snackPosition: SnackPosition.BOTTOM,
+        );
 
         Get.offAll(() => MainScreen());
-
       } else {
-        Get.snackbar('Login Failed', loginModel.message);
+        Get.snackbar(
+          'Login Failed',
+          loginModel.message,
+          snackPosition: SnackPosition.BOTTOM,
+        );
       }
-
     } catch (e) {
       debugPrint('Login Error: $e');
 
-      Get.snackbar('Login Failed', e.toString());
-
+      Get.snackbar(
+        'Login Failed',
+        e.toString().replaceFirst('Exception: ', ''),
+        snackPosition: SnackPosition.BOTTOM,
+      );
     } finally {
       isLoading.value = false;
     }
@@ -92,13 +111,16 @@ class AuthController extends GetxController {
     try {
       isLoading.value = true;
 
-      final response = await ApiService.post(ApiUrls.signUp, {
-        'first_name': firstName.trim(),
-        'last_name': lastName.trim(),
-        'address': address.trim(),
-        'gmail': gmail.trim(),
-        'password': password,
-      });
+      final response = await ApiService.post(
+        ApiUrls.signUp,
+        {
+          'first_name': firstName.trim(),
+          'last_name': lastName.trim(),
+          'address': address.trim(),
+          'gmail': gmail.trim(),
+          'password': password,
+        },
+      );
 
       final signupModel = SignupModel.fromJson(response);
 
@@ -110,27 +132,38 @@ class AuthController extends GetxController {
           address: address.trim(),
         );
 
-        Get.snackbar('Success', signupModel.message);
+        Get.snackbar(
+          'Success',
+          signupModel.message,
+          snackPosition: SnackPosition.BOTTOM,
+        );
 
         Get.to(
               () => const OtpScreen(),
           arguments: {
-            'gmail': gmail,
+            'gmail': gmail.trim(),
             'purpose': 'VERIFICATION',
           },
         );
       } else {
-        Get.snackbar('Sign Up Failed', signupModel.message);
+        Get.snackbar(
+          'Sign Up Failed',
+          signupModel.message,
+          snackPosition: SnackPosition.BOTTOM,
+        );
       }
     } catch (e) {
-      Get.snackbar('Sign Up Failed', e.toString());
+      Get.snackbar(
+        'Sign Up Failed',
+        e.toString().replaceFirst('Exception: ', ''),
+        snackPosition: SnackPosition.BOTTOM,
+      );
     } finally {
       isLoading.value = false;
     }
   }
 
   // ================= VERIFY OTP =================
-
 
   Future<bool> verifyOtp({
     required String gmail,
@@ -143,8 +176,8 @@ class AuthController extends GetxController {
       final response = await ApiService.post(
         ApiUrls.verifyOtp,
         {
-          'gmail': gmail,
-          'otp': otp,
+          'gmail': gmail.trim(),
+          'otp': otp.trim(),
           'purpose': purpose,
         },
       );
@@ -155,7 +188,8 @@ class AuthController extends GetxController {
 
       Get.snackbar(
         'Failed',
-        response['message'] ?? 'OTP verification failed',
+        response['message']?.toString() ??
+            'OTP verification failed',
         snackPosition: SnackPosition.BOTTOM,
       );
 
@@ -173,7 +207,8 @@ class AuthController extends GetxController {
     }
   }
 
-// ================= Forgot Password=================
+  // ================= FORGOT PASSWORD =================
+
   Future<bool> forgotPassword(String gmail) async {
     try {
       isLoading.value = true;
@@ -185,12 +220,7 @@ class AuthController extends GetxController {
         },
       );
 
-      debugPrint('========== FORGOT PASSWORD ==========');
-      debugPrint('Email: $gmail');
-      debugPrint('Response: $response');
-      debugPrint('Success: ${response['success']}');
-      debugPrint('Message: ${response['message']}');
-      debugPrint('=====================================');
+      debugPrint('Forgot Password Response: $response');
 
       if (response['success'] == true) {
         return true;
@@ -198,14 +228,14 @@ class AuthController extends GetxController {
 
       Get.snackbar(
         'Failed',
-        response['message']?.toString() ?? 'Email verification failed',
+        response['message']?.toString() ??
+            'Email verification failed',
         snackPosition: SnackPosition.BOTTOM,
       );
 
       return false;
-
     } catch (e) {
-      debugPrint('FORGOT PASSWORD ERROR: $e');
+      debugPrint('Forgot Password Error: $e');
 
       Get.snackbar(
         'Failed',
@@ -214,7 +244,6 @@ class AuthController extends GetxController {
       );
 
       return false;
-
     } finally {
       isLoading.value = false;
     }

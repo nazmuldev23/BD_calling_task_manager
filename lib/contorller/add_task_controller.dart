@@ -23,11 +23,10 @@ class AddTaskController extends GetxController {
     try {
       isLoading(true);
 
-      // Get access token
-      String token =
+      final token =
           _storageService.read<String>('access_token') ?? '';
 
-      if (token.isEmpty) {
+      if (token.trim().isEmpty) {
         Get.dialog(
           CustomAlertDialog(
             onConfirm: () => Get.back(),
@@ -38,22 +37,24 @@ class AddTaskController extends GetxController {
             confirmButtonText: 'Ok',
           ),
         );
+
         return false;
       }
 
       // Request body
       final body = {
-        'title': title,
-        'description': description,
-        'status': status.name,
+        'title': title.trim(),
+        'content': description.trim(),
+        'status': status.apiValue,
       };
 
-      debugPrint('Request Body: $body');
+      debugPrint('Request Body: ${jsonEncode(body)}');
 
-      // API request
+      // POST API request
       final response = await http.post(
         Uri.parse(ApiUrls.tasks),
         headers: {
+          'Accept': 'application/json',
           'Content-Type': 'application/json',
           'Authorization': 'Bearer $token',
         },

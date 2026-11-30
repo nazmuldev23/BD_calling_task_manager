@@ -1,9 +1,10 @@
 
 import 'package:flutter/material.dart';
-
+import 'package:get/get.dart';
 import 'package:task_manager/view/profile_screen/profile_screen.dart';
 import 'package:task_manager/view/profile_screen/profile_info_screen.dart';
-
+import '../../contorller/add_task_controller.dart';
+import '../../contorller/all_task_controller.dart';
 import '../add_task/add_task_screen.dart';
 import '../bottom_nav_bar/custom_bottom_nav_bar.dart';
 import '../home/screens/home_screen.dart';
@@ -24,6 +25,12 @@ class MainScreen extends StatefulWidget {
 }
 
 class _MainScreenState extends State<MainScreen> {
+  @override
+  void initState() {
+    super.initState();
+    Get.put(AddTaskController());
+    Get.put(AllTaskController());
+  }
   int currentIndex = 0;
 
   Widget? detailsScreen;
