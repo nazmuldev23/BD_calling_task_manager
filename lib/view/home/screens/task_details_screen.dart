@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:task_manager/constant/icons.dart';
 import 'package:task_manager/constant/text.dart';
+import 'package:task_manager/contorller/delete_task_controller.dart';
+import 'package:task_manager/data/models/task_model.dart';
 import 'package:task_manager/view/home/widget/task_details_card.dart';
 import 'package:task_manager/view/main_screen/main_screen.dart';
 
@@ -17,6 +19,7 @@ class TaskDetailsScreen extends StatelessWidget {
 
   final String taskTitle;
   final String description;
+  final TaskModel task;
 
   const TaskDetailsScreen({
     super.key,
@@ -25,12 +28,37 @@ class TaskDetailsScreen extends StatelessWidget {
     required this.onEdit,
     required this.taskTitle,
     required this.description,
+    required this.task,
   });
 
-  static const String name = '/task-details-screen';
+  void _deleteTask(DeleteTaskController controller,
+      TaskModel task) {
+    Get.dialog(
+        CustomAlertDialog(
+            onConfirm: () async {
+              Get.back();
+
+              final deleted = await controller.deleteTask(
+                  task.id, onSuccess: () {
+                    onBack();
+                  });
+
+              if (deleted) {
+                // Success dialog দেখানোর পর HomeScreen-এ ফেরার ব্যবস্থা
+              }
+            },
+            title: 'Warning',
+            content: 'Are you sure you want to delete this task?',
+            icon: Icon(AppIcons.warning),
+            showCancelButton: true
+        )
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
+    final DeleteTaskController deleteTaskController =
+        Get.find<DeleteTaskController>();
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
@@ -54,17 +82,7 @@ class TaskDetailsScreen extends StatelessWidget {
           title: AppStrings.taskTitle,
           taskTitle: taskTitle,
           description: description,
-          onDelete: (){
-            Get.dialog(
-              CustomAlertDialog(onConfirm: () {
-                Get.dialog(
-                  CustomAlertDialog(onConfirm: (){
-                    Get.offAll(() => MainScreen());
-                  }, title: 'Success', content: 'The task has been permanently removed.', icon: Image.asset(AppIcons.successful), showCancelButton: false,confirmButtonText: 'Ok',)
-                );
-              },title: 'Warning', content: 'Are you sure you want to delete this task?',icon: Icon(AppIcons.warning), showCancelButton: true,)
-            );
-          },
+          onDelete: () => _deleteTask(deleteTaskController,task),
           onEdit: onEdit,
         ),
       ),

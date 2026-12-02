@@ -3,8 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:task_manager/view/profile_screen/profile_screen.dart';
 import 'package:task_manager/view/profile_screen/profile_info_screen.dart';
+
 import '../../contorller/add_task_controller.dart';
 import '../../contorller/all_task_controller.dart';
+import '../../contorller/delete_task_controller.dart';
+import '../../data/models/task_model.dart';
+
 import '../add_task/add_task_screen.dart';
 import '../bottom_nav_bar/custom_bottom_nav_bar.dart';
 import '../home/screens/home_screen.dart';
@@ -13,7 +17,6 @@ import '../profile_screen/account_setting_screen.dart';
 import '../profile_screen/change_password_screen.dart';
 import '../profile_screen/edit_profile_screen.dart';
 import '../profile_screen/help_and_support_screen.dart';
-
 
 class MainScreen extends StatefulWidget {
   static const String name = '/main-screen';
@@ -25,12 +28,17 @@ class MainScreen extends StatefulWidget {
 }
 
 class _MainScreenState extends State<MainScreen> {
+
   @override
   void initState() {
     super.initState();
+
     Get.put(AddTaskController());
     Get.put(AllTaskController());
+    Get.put(DeleteTaskController());
+    Get.put(DeleteTaskController());
   }
+
   int currentIndex = 0;
 
   Widget? detailsScreen;
@@ -42,12 +50,14 @@ class _MainScreenState extends State<MainScreen> {
   void openTaskDetails({
     required String taskTitle,
     required String description,
+    required TaskModel task,
   }) {
     setState(() {
       detailsScreen = TaskDetailsScreen(
         onBack: closeDetailsScreen,
         taskTitle: taskTitle,
         description: description,
+        task: task,
         onDelete: () {
           debugPrint('Delete Task');
         },
@@ -63,6 +73,7 @@ class _MainScreenState extends State<MainScreen> {
     setState(() {
       detailsScreen = null;
     });
+    Get.find<AllTaskController>().fetchTasks();
   }
 
   // Go to Home
@@ -83,20 +94,20 @@ class _MainScreenState extends State<MainScreen> {
     });
   }
 
-  // Open Account Setting From ProfileBar
+  // Open Account Setting
   void openAccountSettingFromProfileBar() {
     setState(() {
       previousScreen = 'profileBar';
 
       detailsScreen = AccountSettingScreen(
         onBack: closeAccountSettingScreen,
-        onAccountSettingTap: () {  },
+        onAccountSettingTap: () {},
         onChangePasswordTap: openChangePasswordScreen,
       );
     });
   }
 
-  // Open Terms & Condition Screen
+  // Open Help And Support
   void openHelpAndSupportScreen() {
     setState(() {
       previousScreen = 'profileBar';
@@ -110,41 +121,41 @@ class _MainScreenState extends State<MainScreen> {
       );
     });
   }
-  //Open change password screen
+
+  // Close Change Password
   void closeChangePasswordScreen() {
-  setState(() {
-    detailsScreen = AccountSettingScreen(
-      onBack: closeAccountSettingScreen,
-      onAccountSettingTap: () {},
-      onChangePasswordTap: openChangePasswordScreen,
-    );
-  });
-}
+    setState(() {
+      detailsScreen = AccountSettingScreen(
+        onBack: closeAccountSettingScreen,
+        onAccountSettingTap: () {},
+        onChangePasswordTap: openChangePasswordScreen,
+      );
+    });
+  }
 
-void openEditProfile() {
-  setState(() {
-    detailsScreen = EditProfileScreen(
-      onBack: () {
-        setState(() {
-          detailsScreen = null;
-        });
-      },
-    );
-  });
-}
+  // Open Edit Profile
+  void openEditProfile() {
+    setState(() {
+      detailsScreen = EditProfileScreen(
+        onBack: () {
+          setState(() {
+            detailsScreen = null;
+          });
+        },
+      );
+    });
+  }
 
-  // Back To Previous Screen
+  // Open Change Password
   void openChangePasswordScreen() {
-  setState(() {
-    detailsScreen = ChangePasswordScreen(
-      onBack: closeChangePasswordScreen,
-    );
-  });
-}
+    setState(() {
+      detailsScreen = ChangePasswordScreen(
+        onBack: closeChangePasswordScreen,
+      );
+    });
+  }
 
-
-
-  // Back To Previous Screen
+  // Close Account Setting
   void closeAccountSettingScreen() {
     setState(() {
       if (previousScreen == 'profileScreen') {
@@ -173,7 +184,6 @@ void openEditProfile() {
       onProfileTap: openProfileScreen,
       onAccountSettingTap: openAccountSettingFromProfileBar,
       onHelpAndSupportTap: openHelpAndSupportScreen,
-
     ),
   ];
 
@@ -186,7 +196,6 @@ void openEditProfile() {
             children: screens,
           ),
 
-      // Bottom Navigation Bar
       bottomNavigationBar: CustomBottomNavbar(
         currentIndex: currentIndex,
         onTap: (index) {

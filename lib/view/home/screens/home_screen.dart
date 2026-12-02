@@ -6,12 +6,16 @@ import 'package:task_manager/view/home/widget/custom_task_card.dart';
 import '../../../constant/colors.dart';
 import '../../../constant/text.dart';
 import '../../../contorller/user_controller.dart';
+import '../../../data/models/task_model.dart';
 import '../widget/customLoader.dart';
 import '../widget/profile_avatar.dart';
 
 class HomeScreen extends StatefulWidget {
-  final Function({required String taskTitle, required String description})
-  onTaskTap;
+  final Function({
+  required String taskTitle,
+  required String description,
+  required TaskModel task,
+  }) onTaskTap;
 
   const HomeScreen({super.key, required this.onTaskTap});
 
@@ -96,8 +100,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
           Expanded(
             child: Obx(() {
-              if (taskController.isLoading.value &&
-                  taskController.tasks.isEmpty) {
+              if (taskController.isLoading.value ) {
                 return const Center(child: CustomLoader(size: 30));
               }
 
@@ -139,6 +142,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 widget.onTaskTap(
                                   taskTitle: task.title,
                                   description: task.content,
+                                  task: task,
                                 );
                               },
                             );
