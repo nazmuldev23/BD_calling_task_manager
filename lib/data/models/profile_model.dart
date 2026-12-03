@@ -1,49 +1,51 @@
 class ProfileModel {
     ProfileModel({
-        required this.success,
-        required this.message,
-        required this.data,
+        this.success,
+        this.message,
+        this.data,
     });
 
     final bool? success;
     final String? message;
-    final Data? data;
+    final ProfileData? data;
 
     factory ProfileModel.fromJson(Map<String, dynamic> json){
         return ProfileModel(
             success: json["success"],
             message: json["message"],
-            data: json["data"] == null ? null : Data.fromJson(json["data"]),
+            data: json["data"] == null ? null : ProfileData.fromJson(json["data"]),
         );
     }
 
 }
 
-class Data {
-    Data({
-        required this.uuid,
-        required this.firstName,
-        required this.lastName,
-        required this.address,
-        required this.base64Image,
-        required this.gmail,
-        required this.isVerified,
-        required this.createAt,
-        required this.updateAt,
+class ProfileData {
+    ProfileData({
+        this.uuid,
+        this.firstName,
+        this.lastName,
+        this.address,
+        this.base64Image,
+        this.gmail,
+        this.isVerified,
+        this.createAt,
+        this.updateAt,
     });
 
-    final String? uuid;
-    final String? firstName;
-    final String? lastName;
-    final String? address;
-    final String? base64Image;
-    final String? gmail;
-    final bool? isVerified;
-    final DateTime? createAt;
-    final DateTime? updateAt;
+    String? uuid;
+    String? firstName;
+    String? lastName;
+    String? address;
+    String? base64Image;
+    String? gmail;
+    bool? isVerified;
+    DateTime? createAt;
+    DateTime? updateAt;
 
-    factory Data.fromJson(Map<String, dynamic> json){
-        return Data(
+    String get fullName => "${firstName ?? ''} ${lastName ?? ''}".trim();
+
+    factory ProfileData.fromJson(Map<String, dynamic> json){
+        return ProfileData(
             uuid: json["uuid"],
             firstName: json["first_name"],
             lastName: json["last_name"],
