@@ -18,6 +18,8 @@ class ApiUrls {
   static const String aboutUs = '$baseUrl/about-us';
 
   static const String tasks = "$baseUrl/tasks";
+
+  static const String profile = "$baseUrl/user/profile";
   //
   // static const String resetPassword = '$baseUrl/reset-password';
 }
