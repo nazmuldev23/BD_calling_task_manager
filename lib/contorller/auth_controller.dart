@@ -67,7 +67,10 @@ class AuthController extends GetxController {
               ? loginModel.data!.user!.lastName!.trim()
               : userController.lastName,
           gmail: email.trim(),
-          address: userController.address,
+          address:
+          loginModel.data?.user?.address?.trim().isNotEmpty == true
+              ? loginModel.data!.user!.address!.trim()
+              : userController.address,
         );
 
         debugPrint('Home User: ${userController.userData}');
